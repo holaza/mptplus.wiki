@@ -23,7 +23,7 @@ We strongly recommend installing MPTplus using a [tbxManager](https://www.tbxman
 
 `tbxmanager install mptplus`
 
-Otherwise, download the latest release of the MPTplus package, unpack the package in the target directory, and set and save the corresponding path in MATLAB.
+Otherwise, [download the latest release](https://github.com/holaza/mptplus/releases) of the MPTplus package, unpack the package in the target directory, and set and save the corresponding path in MATLAB.
 
 ###  Updating
 
@@ -162,7 +162,7 @@ Evaluation of the compact control input _u(0)_:
     u_explicit = eMPC.evaluate(x0)  % Explicit MPC evaluation
 
 ### How to plot the partition, PWA feedback law, and PWQ cost function of the explicit Tube MPC controller
-To plot, if applicable, the partition (explicit solution map/domain of the optimization problem), PWA feedback law, and PWQ cost function of the explicit Tube MPC controller run:
+For the given uncertain LTI `model` and prediction horizon `N`, plot, if applicable, the partition (explicit solution map/domain of the optimization problem), PWA feedback law, and PWQ cost function of the explicit Tube MPC controller run:
 
     % Define to compute also the explicit MPC
     option = {'eMPC',1, 'solType',1};   % for compact control input 
@@ -173,14 +173,42 @@ To plot, if applicable, the partition (explicit solution map/domain of the optim
     figure, eMPC.feedback.fplot()
     figure, eMPC.cost.fplot()
 
-**Note**, the returned outputs `partition `, `feedback` differ in the case of the compact (_u_) and in the case of the expanded vector of the control inputs (_u_opt_,_x_opt_) based on the value of option `solType` - `{0/1}`
+**Note**, the returned outputs `partition`, `feedback` differ in the case of the compact (_u_) and in the case of the expanded vector of the control inputs (_u_opt_,_x_opt_) based on the value of option `solType` - `{0/1}`
 
 **Warning:** the PWQ cost function is always computed (and plotted) subject to the original decision variables of the optimization problem (i.e., the expanded control inputs: _u_opt_, _x_opt_) regardless of the setting of the parameter `solType`. 
 
-### How to change the advanced settings of the Tube construction
-To change the advanced settings of the Tube construction using the following parameters: 
+### How to simplify constructed explicit Tube MPC controller without optimality loss
+
+The constructed explicit Tube MPC controller can be reduced without optimality loss using the Optimal region merging (ORM) method and the Separation-based method. For the given uncertain LTI `model` and prediction horizon `N`, apply the Optimal region merging method running:
+
+    % Setup for explicit compact control input 
+    option = {'empc',1, 'solType',1}
+    % TMPC controller construction
+    [iMPC,eMPC] = TMPCController(model,N,option)
+    % Complexity reduction by Optimal region merging method
+    eMPCsimple = eMPC.simplify('orm')
+    % Number of critical regions
+    Nr_original = eMPC.nr
+    Nr_reduced = eMPCsimple.nr
+
+The separation-based method targets to reduce the complexity by removing all critical regions that lead to saturated control laws. Next, a separation filter is constructed to identify optimal control actions above the removed critical regions. For the given uncertain LTI `model` and prediction horizon `N`, apply the Separation-based method by running:
+
+    % Setup for explicit compact control input 
+    option = {'empc',1, 'solType',1}
+    % TMPC controller construction
+    [iMPC,eMPC] = TMPCController(model,N,option)
+    % Complexity reduction using a Separation-based method
+    eMPCsimple = eMPC.simplify('separator')
+    % Number of critical regions
+    Nr_original = eMPC.nr
+    Nr_reduced = eMPCsimple.nr
+
+**Note:** you need to have installed MPT extension package [LowCom](https://ieeexplore.ieee.org/document/7330929) to run function `simplify`.
+
+### How to change the advanced settings of the tube construction
+For the given uncertain LTI `model` and prediction horizon `N`, adopt the advanced settings of the tube construction using the parameters: 
 `Tube_tol` - allowed tolerance for the convergence (default = `1e-4`),
-`Tube_MaxIter` - maximal number of iterations (default = `1e3`):
+`Tube_MaxIter` - maximal number of iterations (default = `1e3`) by running:
 
     % Setup for advanced configuration of the Tube construction
     option = {'empc',1, 'Tube_tol',1e-3, 'Tube_MaxIter', 100}
