@@ -198,7 +198,7 @@ The separation-based method targets to reduce the complexity by removing all cri
     % TMPC controller construction
     [iMPC,eMPC] = TMPCController(model,N,option)
     % Complexity reduction using a Separation-based method
-    eMPCsimple = eMPC.simplify('separator')
+    eMPCsimple = eMPC.simplify('separation')
     % Number of critical regions
     Nr_original = eMPC.nr
     Nr_reduced = eMPCsimple.nr
