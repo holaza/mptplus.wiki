@@ -129,7 +129,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the internal
 
     % TMPC controller construction
     [iMPC,eMPC,sol] = TMPCController(model,N)
-    % K: u(0) = u_opt + K*( x_opt - x(0) )
+    % K: u(0) = u_opt + K*( x(0) - x_opt )
     K = sol.K
     % Terminal penalty: P > 0
     P = model.x.terminalPenalty.weight
