@@ -138,7 +138,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the internal
     figure, X_N.plot()
 
 ### How to return the particular variables of the feedback control law
-For given feedback control law: _u(0) = u_opt + K*( x_opt - x(0) )_ , switch between returning the compact control input _u(0)_ and the vector of the particular variables _u_opt_ and _x_opt_ using the option `solType` - `{0/1}`. 
+For given feedback control law: _u(0) = u_opt + K*( x(0) - x_opt )_ , switch between returning the compact control input _u(0)_ and the vector of the particular variables _u_opt_ and _x_opt_ using the option `solType` - `{0/1}`. 
 For the given uncertain LTI `model` and prediction horizon `N`, evaluate the vector of the particular variables _u_opt_ and _x_opt_:
 
     % Setup for expanded control input 
