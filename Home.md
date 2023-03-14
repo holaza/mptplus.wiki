@@ -2,13 +2,30 @@
 
 MPTplus is an open-source extension of [MATLAB](https://www.mathworks.com/products/matlab.html)-based [Multi-Parametric Toolbox (MPT)](https://www.mpt3.org/) introducing various novel methods and features. MPTplus is expected to be merged into the next release of MPT.
 
+##  Contact
+Questions and comments should be addressed to:
+[Juraj Holaza](https://www.uiam.sk/~holaza/?show_id=3&lang=en) and [Juraj Oravec](https://www.uiam.sk/~oravec/?show_id=3&lang=en)
+
 ##  License 
 
 Disclaimer: The MPTplus is distributed under [MIT License](https://opensource.org/licenses/MIT).
 
-##  Contact
-Questions and comments should be addressed to:
-[Juraj Holaza](https://www.uiam.sk/~holaza/?show_id=3&lang=en) and [Juraj Oravec](https://www.uiam.sk/~oravec/?show_id=3&lang=en)
+###  How to cite MPTplus
+
+MPTplus is going to be presented at the [ 24th International Conference on Process Control](https://www.process-control.sk/).
+
+BibTex entry for use in Latex with:
+_TBA_
+
+## Installation and maintenance
+
+* [Installation and maintenance](https://github.com/holaza/mptplus/wiki/Installation-instructions)
+* [Changelog](https://github.com/holaza/mptplus/wiki/Changelog)
+
+
+## How to use MPTplus
+
+* [Tube MPC design](https://github.com/holaza/mptplus/wiki/Tube-MPC-design)
 
 ## Installation
 
