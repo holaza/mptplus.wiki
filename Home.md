@@ -19,7 +19,7 @@ _TBA_
 
 ## Installation and maintenance
 
-* [Installation and maintenance](https://github.com/holaza/mptplus/wiki/Installation-instructions)
+* [Installation and maintenance](https://github.com/holaza/mptplus/wiki/Installation-and-maintenance)
 * [Changelog](https://github.com/holaza/mptplus/wiki/Changelog)
 
 ## How to use MPTplus
