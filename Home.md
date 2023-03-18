@@ -37,4 +37,4 @@ BibTex entry for use in Latex with:
 
 ## Further reading
 
-* [https://github.com/holaza/mptplus/wiki/Story](Story)
+* [Story](https://github.com/holaza/mptplus/wiki/Story)
