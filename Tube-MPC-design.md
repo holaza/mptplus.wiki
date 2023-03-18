@@ -41,7 +41,7 @@ For the given Tube MPC controller, the closed-loop simulation can be evaluated b
     figure(2),hold on, box on, grid on, xlabel('k'), xlabel('States u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-**Note:** function `.simulate` works only for the compact control law called by `solType == 1`.
+**Note:** function `.simulate` works only for the compact control law called for `solType = 1`.
 
 ### How to get the tube and the associated sets
 For the given uncertain LTI `model` and prediction horizon `N`, get (approximated) minimum robust positive invariant set (the tube), sets of the conservative state and input constraints, and plot them (if applicable):
