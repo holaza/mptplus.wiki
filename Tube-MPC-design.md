@@ -6,73 +6,56 @@ Example on how to construct and evaluate Tube MPC controller:
     %% TUBE MPC DESIGN
     % LTI system
     model = ULTISystem('A', [1, 1; 0, 1], 'B', [0.5; 1], 'E', [1, 0; 0, 1]);
-    model.u.min = [-1]; 
+    model.u.min = [-1];
     model.u.max = [ 1];
-    model.x.min = [-5; -5]; 
-    model.x.max = [ 5;  5];
+    model.x.min = [-200; -2]; 
+    model.x.max = [ 200;  2];
     model.d.min = [-0.1; -0.1]; 
     model.d.max = [ 0.1;  0.1];
     % Penalty functions
     model.x.penalty = QuadFunction(diag([1, 1]));
     model.u.penalty = QuadFunction(diag([0.01]));
-    % Terminal set
-    model.x.with('terminalSet');
-    model.x.terminalSet = model.LQRSet;
-    % Terminal penalty
-    model.x.with('terminalPenalty');
-    model.x.terminalPenalty = model.LQRPenalty;
     % Prediction horizon
-    N = 2;
-    % Enable construction of the explicit controller
-    option = {'eMPC',1};
-    % TMPC controller construction
-    [iMPC,eMPC,sol] = TMPCController(model,N,option)
+    N = 9;
+    % Include the LQR-based terminal penalty and set for compact control law
+    option = {'LQRstability',1, 'solType',1};
+    % Construct Tube MPC controller
+    TMPC = TMPCController(model,N,option)
     % TMPC evaluation
-    x0 = [-5; 2]; % Initial condition
-    u_implicit = iMPC.optimizer(x0) % Implicit MPC evaluation
-    u_explicit = eMPC.evaluate(x0)  % Explicit MPC evaluation
-    [u, feasible, openloop] = eMPC.evaluate(x0) % Enriched output
+    x0 = [ -5; -2 ]; % Initial condition
+    u = TMPC.evaluate(x0) % Implicit MPC evaluation
+    [ u, feasible ] = TMPC.evaluate(x0) % Feasibility check
 
-**Warning:** prevent using the function `evaluate()` on the implicit Tube MPC controller as it leads to incorrect output in the current version of MPTplus, yet. Use `optimizer` instead. 
+### How to evaluate the closed-loop simulation 
+For the given Tube MPC controller, the closed-loop simulation can be evaluated by:
 
-**Note:** the current version of MPTplus always displays for explicit Tube MPC controller confusing information on the prediction horizon _N_=1, although the controller is constructed correctly for any value of _N_.
+    % Closed-loop simulation
+    % Note, function ".simulate" works only for solType == 1
+    Nsim = 12; % Number of simulation steps
+    control_loop = ClosedLoop(TMPC, model)
+    ClosedLoopData = TMPC.simulate(x0, Nsim) % Tube MPC 
+    figure(1),hold on, box on, grid on, xlabel('k'), xlabel('States x(k)')
+    stairs([0,Nsim],[0;0],'k--')
+    stairs([0:Nsim],ClosedLoopData.X(1,:))
+    stairs([0:Nsim],ClosedLoopData.X(2,:))
+    figure(2),hold on, box on, grid on, xlabel('k'), xlabel('States u(k)')
+    stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-### How to enable/disable construction of the explicit Tube MPC controller
-For the given uncertain LTI `model` and prediction horizon `N`, enable/disable (potentially time-consuming) construction of the explicit Tube MPC controller by:
-
-    % Enable construction of the explicit controller
-    option = {'eMPC',1}; 
-    % TMPC controller construction
-    [iMPC,eMPC] = TMPCController(model,N,option)
-    % TMPC evaluation
-    x0 = [-5; 2]; % Initial condition
-    u = eMPC.evaluate(x0)  % Explicit MPC evaluation
-
-To disable construction of the explicit controller run:
-
-    % Disable construction of the explicit controller
-    option = {'eMPC',0}; 
-    % TMPC controller construction
-    [iMPC,eMPC] = TMPCController(model,N,option)
-    % TMPC evaluation
-    x0 = [-5; 2]; % Initial condition
-    u = iMPC.optimizer(x0) % Implicit MPC evaluation
-
-**Warning:** do not use `toExplicit()` function to transform an implicit Tube MPC controller into the corresponding explicit controller. Use: `option = {'eMPC',1}; [iMPC,eMPC] = TMPCController(model,N,option)` instead.
+**Note:** function `.simulate` works only for the compact control law called by `solType == 1`.
 
 ### How to get the tube and the associated sets
 For the given uncertain LTI `model` and prediction horizon `N`, get (approximated) minimum robust positive invariant set (the tube), sets of the conservative state and input constraints, and plot them (if applicable):
 
     % TMPC controller construction
-    [iMPC,eMPC,sol] = TMPCController(model,N);
+    TMPC = TMPCController(model,N);
     % Tube 
-    Tube = sol.Tube
+    Tube = TMPC.TMPCparams.Tube
     figure, Tube.plot()
     % State constraints
-    Xconservative = sol.Xc
+    Xconservative = TMPC.TMPCparams.Xset
     figure, Xconservative.plot()
     % Input constraints
-    Uconservative = sol.Uc
+    Uconservative = TMPC.TMPCparams.Uset
     figure, Uconservative.plot()
 
 ### How to get the internal feedback controller and the associated terminal penalty and terminal set
@@ -92,69 +75,23 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the internal
 For given feedback control law: _u(0) = u_opt + K*( x(0) - x_opt )_ , switch between returning the compact control input _u(0)_ and the vector of the particular variables _u_opt_ and _x_opt_ using the option `solType` - `{0/1}`. 
 For the given uncertain LTI `model` and prediction horizon `N`, evaluate the vector of the particular variables _u_opt_ and _x_opt_:
 
-    % Setup for expanded control input 
-    option = {'empc',1, 'solType',0}
+    % Setup for exact control input 
+    option = {'solType',0}
     % TMPC controller construction
-    [iMPC,eMPC] = TMPCController(model,N,option)
-    % TMPC evaluation of compact control input
-    x0 = [-5; 2]; % Initial condition
-    ux_implicit = iMPC.optimizer(x0) % Implicit MPC evaluation
-    ux_explicit = eMPC.evaluate(x0)  % Explicit MPC evaluation
+    TMPC = TMPCController(model,N,option)
+    % TMPC evaluation of exact control input
+    x0 = [-5; -2]; % Initial condition
+    [ ux, feasible, control_openloop ] = TMPC.evaluate(x0) % Enriched output
 
 Evaluation of the compact control input _u(0)_:
 
     % Setup for compact control input 
-    option = {'empc',1, 'solType',1}
+    option = {'solType',1}
     % TMPC controller construction
-    [iMPC,eMPC] = TMPCController(model,N,option)
+    TMPC = TMPCController(model,N,option)
     % TMPC evaluation of compact control input
-    x0 = [-5; 2]; % Initial condition
-    u_implicit = iMPC.optimizer(x0) % Implicit MPC evaluation
-    u_explicit = eMPC.evaluate(x0)  % Explicit MPC evaluation
-
-### How to plot the partition, PWA feedback law, and PWQ cost function of the explicit Tube MPC controller
-For the given uncertain LTI `model` and prediction horizon `N`, plot, if applicable, the partition (explicit solution map/domain of the optimization problem), PWA feedback law, and PWQ cost function of the explicit Tube MPC controller run:
-
-    % Define to compute also the explicit MPC
-    option = {'eMPC',1, 'solType',1};   % for compact control input 
-    % option = {'eMPC',1, 'solType',0}; % enable for expanded control input 
-    % TMPC controller construction
-    [iMPC,eMPC,sol] = TMPCController(model,N,option)
-    figure, eMPC.partition.plot()
-    figure, eMPC.feedback.fplot()
-    figure, eMPC.cost.fplot()
-
-**Note**, the returned outputs `partition`, `feedback` differ in the case of the compact (_u_) and in the case of the expanded vector of the control inputs (_u_opt_,_x_opt_) based on the value of option `solType` - `{0/1}`
-
-**Warning:** the PWQ cost function is always computed (and plotted) subject to the original decision variables of the optimization problem (i.e., the expanded control inputs: _u_opt_, _x_opt_) regardless of the setting of the parameter `solType`. 
-
-### How to simplify constructed explicit Tube MPC controller without optimality loss
-
-The constructed explicit Tube MPC controller can be reduced without optimality loss using the Optimal region merging (ORM) method and the Separation-based method. For the given uncertain LTI `model` and prediction horizon `N`, apply the Optimal region merging method running:
-
-    % Setup for explicit compact control input 
-    option = {'empc',1, 'solType',1}
-    % TMPC controller construction
-    [iMPC,eMPC] = TMPCController(model,N,option)
-    % Complexity reduction by Optimal region merging method
-    eMPCsimple = eMPC.simplify('orm')
-    % Number of critical regions
-    Nr_original = eMPC.nr
-    Nr_reduced = eMPCsimple.nr
-
-The separation-based method targets to reduce the complexity by removing all critical regions that lead to saturated control laws. Next, a separation filter is constructed to identify optimal control actions above the removed critical regions. For the given uncertain LTI `model` and prediction horizon `N`, apply the Separation-based method by running:
-
-    % Setup for explicit compact control input 
-    option = {'empc',1, 'solType',1}
-    % TMPC controller construction
-    [iMPC,eMPC] = TMPCController(model,N,option)
-    % Complexity reduction using a Separation-based method
-    eMPCsimple = eMPC.simplify('separation')
-    % Number of critical regions
-    Nr_original = eMPC.nr
-    Nr_reduced = eMPCsimple.nr
-
-**Note:** you need to have installed MPT extension package [LowCom](https://ieeexplore.ieee.org/document/7330929) to run function `simplify`.
+    x0 = [-5; -2]; % Initial condition
+    [ u, feasible ] = TMPC.evaluate(x0) % Implicit MPC evaluation
 
 ### How to change the advanced settings of the tube construction
 For the given uncertain LTI `model` and prediction horizon `N`, adopt the advanced settings of the tube construction using the parameters: 
@@ -162,7 +99,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, adopt the advanc
 `Tube_MaxIter` - maximal number of iterations (default = `1e3`) by running:
 
     % Setup for advanced configuration of the Tube construction
-    option = {'empc',1, 'Tube_tol',1e-3, 'Tube_MaxIter', 100}
+    option = {'Tube_tol',1e-3, 'Tube_MaxIter', 100}
     % TMPC controller construction
     [iMPC,eMPC,sol] = TMPCController(model,N,option)    
     Tube = sol.Tube
