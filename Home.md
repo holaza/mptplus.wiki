@@ -15,6 +15,7 @@ Disclaimer: The MPTplus is distributed under [MIT License](https://opensource.or
 MPTplus is going to be presented at the [ 24th International Conference on Process Control](https://www.process-control.sk/).
 
 BibTex entry for use in Latex with:
+
     @inproceedings{MPTplus,
     author = {J. Holaza and K. Kvasnicov\'{a} and E. Pavlovi\v{c}ov\'{a} and J. Oravec},
     title = {Tube MPC Extension of MPT: Experimental Analysis (accepted)},
