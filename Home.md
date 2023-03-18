@@ -15,7 +15,15 @@ Disclaimer: The MPTplus is distributed under [MIT License](https://opensource.or
 MPTplus is going to be presented at the [ 24th International Conference on Process Control](https://www.process-control.sk/).
 
 BibTex entry for use in Latex with:
-_TBA_
+    @inproceedings{MPTplus,
+    author = {J. Holaza and K. Kvasnicov\'{a} and E. Pavlovi\v{c}ov\'{a} and J. Oravec},
+    title = {Tube MPC Extension of MPT: Experimental Analysis (accepted)},
+    booktitle = {Proceedings of the 24th International Conference on Process Control},
+    year = {2023},
+    address = {{\v{S}}trbsk\'e Pleso, Slovakia},
+    month = {June 6-9, 2023},
+    publisher = {Slovak University of Technology in Bratislava}
+    } 
 
 ## Installation and maintenance
 
