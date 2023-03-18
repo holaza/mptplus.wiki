@@ -35,3 +35,6 @@ BibTex entry for use in Latex with:
 
 * [Tube MPC design](https://github.com/holaza/mptplus/wiki/Tube-MPC-design)
 
+## Further reading
+
+* [https://github.com/holaza/mptplus/wiki/Story](Story)
