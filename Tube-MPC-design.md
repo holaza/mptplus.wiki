@@ -62,9 +62,9 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
 For the given uncertain LTI `model` and prediction horizon `N`, get the internal feedback (discrete-time LQ-optimal) controller, corresponding terminal penalty (Lyapunov) matrix, and the associated terminal set, and plot them (if applicable):
 
     % TMPC controller construction
-    [iMPC,eMPC,sol] = TMPCController(model,N)
+    TMPC = TMPCController(model,N)
     % K: u(0) = u_opt + K*( x(0) - x_opt )
-    K = sol.K
+    K = TMPC.TMPCparams.K
     % Terminal penalty: P > 0
     P = model.x.terminalPenalty.weight
     % Terminal set: X_N
