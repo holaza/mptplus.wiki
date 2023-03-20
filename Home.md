@@ -37,4 +37,6 @@ BibTex entry for use in Latex with:
 
 ## Further reading
 
-* [Story](https://github.com/holaza/mptplus/wiki/Story)
+
+* [Story of MPT+](https://github.com/holaza/mptplus/wiki/Story)
+* [Multi-Parametric Toolbox (MPT)](https://www.mpt3.org/)
