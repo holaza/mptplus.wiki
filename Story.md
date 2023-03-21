@@ -11,7 +11,7 @@ The reviewers accepted our paper introducing the MPT+ to be presented at [the 24
 After several early-stage versions, we are proudly introducing our initial stable release of MPT+. The MPT+ is freely available via [tbxManager](https://www.tbxmanager.com/) to simplify the distribution of the code. We would be happy to hear about your experience in using it. 
 
 ### Behind the scene, something is prepared...
-2022-01-15
+2022-02-21
 
 Many hours of brainstorming, discussions, prototyping of the code, and its validation using the laboratory implementation led to an early-stage package.
 
