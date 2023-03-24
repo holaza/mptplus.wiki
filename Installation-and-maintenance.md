@@ -5,7 +5,7 @@ MPTplus is not a stand-alone toolbox, as it extends the MPT toolbox. As the cons
 
 ### Installation instructions
 
-We strongly recommend installing MPTplus using a [tbxManager](https://www.tbxmanager.com/) by typing in Command Windoow:
+We strongly recommend installing MPTplus using a [tbxManager](https://www.tbxmanager.com/) by typing in Command Window:
 
 `tbxmanager install mptplus`
 
