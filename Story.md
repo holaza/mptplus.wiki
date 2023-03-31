@@ -1,9 +1,9 @@
 We are proudly announcing reached milestones:
 
-### The MPT+ will be presented on the PC 2023
-2023-03-15
+###  The new release of MPT+ 
+2023-03-31
 
-The reviewers accepted our paper introducing the MPT+ to be presented at [the 24th International Conference on Process Control](https://www.process-control.sk/). We are thrilled to share our current results with a wide community of experts in the field of process control and MPC design. 
+Among other updates, we introduce the brand-new framework for the explicit Tube MPC design, add the package for [the design and verification of low-complexity explicit MPC controllers in MPT3 - LowCom](https://github.com/holaza/mptplus/wiki/LowCom), and enable polynomial-based approximation of explicit control law. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
 ### The MPT+ will be presented on the PC 2023
 2023-03-15
