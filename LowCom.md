@@ -1,9 +1,13 @@
 # Design and verification of low-complexity explicit MPC controllers in MPT3
 
 ## Reference:
-The features of LowCom package were presented in:
+The features of `LowCom` package were presented in:
  
 [M. Kvasnica – J. Holaza – B. Takács – D. Ingole: Design and Verification of Low-Complexity Explicit MPC Controllers in MPT3. In Proceedings of the European Control Conference 2015, Linz, Austria, pp. 2600–2605, doi.org/10.1109/ECC.2015.7330929, 2015.](https://ieeexplore.ieee.org/document/7330929)
+
+The polynomial approximation of the designed Explicit MPC piece-wise affine (PWA) control law is implemented according to: 
+
+[M. Kvasnica – J. Löfberg – M. Fikar: Stabilizing polynomial approximation of explicit MPC. Automatica, vol. 10 (47), pp. 2292–2297, 2011.](https://www.sciencedirect.com/science/article/pii/S0005109811003943)
 
 ## Low-Complexity Explicit MPC
 Let us consider the following model of the system, along with the corresponding constraints, penalty settings, and the prediction horizon:
