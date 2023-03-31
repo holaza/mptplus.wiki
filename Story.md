@@ -1,6 +1,6 @@
 We are proudly announcing reached milestones:
 
-###  The new release of MPT+ 
+###  New release of MPT+ 
 2023-03-31
 
 Among other updates, we introduce the brand-new framework for the explicit Tube MPC design, add the package for [the design and verification of low-complexity explicit MPC controllers in MPT3 - LowCom](https://github.com/holaza/mptplus/wiki/LowCom), and enable polynomial-based approximation of explicit control law. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
