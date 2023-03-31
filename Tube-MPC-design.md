@@ -50,7 +50,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
     figure(2),hold on, box on, grid on, xlabel('k'), xlabel('States u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-**Warning:** Note, function ".simulate" works only for compact evaluation of control action (for `solType == 1`). 
+**Warning:** Note, function `.simulate` works only for compact evaluation of control action (for `solType == 1`). 
 
 ### How to construct an explicit Tube MPC controller
 For the given uncertain LTI `model` and prediction horizon `N`, enable/disable (potentially time-consuming) construction of the explicit Tube MPC controller by:
