@@ -110,6 +110,32 @@ The approximated polynomial controller can be simplified, evaluated, and plotted
      u = EMPCsim.evaluate(x0)
      eMPCsimple.plot
 
+Demo:
+    %% Polynomial Approximation
+    % LTI system
+    model = LTISystem('A', [1.2], 'B', [1]);
+    model.u.min = [ -1 ];
+    model.u.max = [  1 ];
+    model.x.min = [ -4 ]; 
+    model.x.max = [  4 ];
+    % Linear penalty functions
+    model.x.penalty = OneNormFunction(diag([ 1 ]));
+    model.u.penalty = OneNormFunction(diag([ 1 ]));
+    % Prediction horizon
+    N = 10;
+    % Construct MPC controller
+    iMPC = MPCController(model,N)
+    % Explicit MPC controller construction
+    eMPC = iMPC.toExplicit
+    % MPC evaluation
+    x0 = [ -2 ]; % Initial condition
+    [ u_explicit, feasible, openloop ] = eMPC.evaluate(x0) % Explicit MPC evaluation
+    % Polynomial Approximation Settings
+    % degree of the approximation polynomial
+    polyMPC = PolynomialMPC(eMPC)
+    polyMPC.plot
+    [ u_approx, feasible ] = polyMPC.evaluate(x0)
+
 ## Behind the Scenes
 
 In this section, we discuss the basic building blocks of the aforementioned techniques. 
