@@ -90,7 +90,7 @@ The average and worst-case decrease of performance of the simplified controller 
 
 **Minimum-time-based complexity reduction**
 
-The second method to reduce complexity introducing the suboptimality is suggested in:
+The second method to reduce complexity by introducing suboptimality is suggested in:
 
 [P. Grieder - M. Kvasnica, M. Baotić, M. Morari: Stabilizing low complexity feedback control of constrained piecewise affine systems, Automatica, 10,
 vol. 41, pp. 1683-1694, doi: 10.1016/j.automatica.2005.04.016, 2005.](https://www.sciencedirect.com/science/article/pii/S0005109805001482)
@@ -100,10 +100,7 @@ In this strategy, the complexity is reduced by solving a simpler cost function. 
      eMPCsimple = EMinTimeController(model)
      
 
-
-
-
-**Minimum-time-based complexity reduction**
+**Polynomial-approximation-based complexity reduction**
 
 The polynomial approximation constructed for the piece-wise affine (PWA) control law determined by solving the Explicit MPC with a linear (1-, Inf- norm) cost function according to: [M. Kvasnica – J. Löfberg – M. Fikar: Stabilizing polynomial approximation of explicit MPC. Automatica, vol. 10 (47), pp. 2292–2297, 2011.](https://www.sciencedirect.com/science/article/pii/S0005109811003943)
 
