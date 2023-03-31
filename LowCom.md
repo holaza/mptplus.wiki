@@ -111,6 +111,7 @@ The approximated polynomial controller can be simplified, evaluated, and plotted
      eMPCsimple.plot
 
 Demo:
+
     %% Polynomial Approximation
     % LTI system
     model = LTISystem('A', [1.2], 'B', [1]);
