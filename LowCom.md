@@ -99,6 +99,20 @@ In this strategy, the complexity is reduced by solving a simpler cost function. 
      
      eMPCsimple = EMinTimeController(model)
      
+
+
+
+
+**Minimum-time-based complexity reduction**
+
+The polynomial approximation constructed for the piece-wise affine (PWA) control law determined by solving the Explicit MPC with a linear (1-, Inf- norm) cost function according to: [M. Kvasnica – J. Löfberg – M. Fikar: Stabilizing polynomial approximation of explicit MPC. Automatica, vol. 10 (47), pp. 2292–2297, 2011.](https://www.sciencedirect.com/science/article/pii/S0005109811003943)
+
+The approximated polynomial controller can be simplified, evaluated, and plotted by typing:
+     
+     eMPCsimple = PolynomialMPC(EMPC)
+     u = EMPCsim.evaluate(x0)
+     eMPCsimple.plot
+
 ## Behind the Scenes
 
 In this section, we discuss the basic building blocks of the aforementioned techniques. 
