@@ -182,7 +182,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, adopt the advanc
     figure, Tube.plot()
 
 ### Example on how to construct and evaluate Tube MPC controller with delta-u constraints:
-It is also possible to include so-called _delta-u constraints_, i.e., the constraints bounding the limits on a rate of control actions. This can be implemented by activating the `deltaMin` and `deltaMax` filter:
+It is also possible to include so-called _delta-u constraints_, i.e., the constraints bounding the limits on a rate of control actions. This can be implemented by activating the `deltaMin` and `deltaMax` filters:
 
     model = ULTISystem('A', [1, 1; 0, 1], 'B', [0.5; 1], 'E', [1, 0; 0, 1]);
     model.d.min = [-0.1; -0.1]; 
@@ -211,3 +211,30 @@ It is also possible to include so-called _delta-u constraints_, i.e., the constr
     [u, feasible] = iMPC.evaluate(x0,'u.previous', u_prev) % Feasibility check
     [u, feasible] = eMPC.evaluate(x0,'u.previous', u_prev) % Feasibility check
 
+### Example on how to show indexed partition:
+It is also possible to depict the indices of individual critical regions (for more details see: `help depictIndices`):
+
+Demo:
+
+    model = ULTISystem('A', [1, 1; 0, 1], 'B', [0.5; 1], 'E', [1, 0; 0, 1]);
+    model.u.min = [-1];
+    model.u.max = [ 1];
+    model.x.min = [-200; -2]; 
+    model.x.max = [ 200;  2];
+    model.d.min = [-0.1; -0.1]; 
+    model.d.max = [ 0.1;  0.1];
+    % Penalty functions
+    model.x.penalty = QuadFunction(diag([1, 1]));
+    model.u.penalty = QuadFunction(diag([0.01]));
+    % Prediction horizon
+    N = 2;
+    option = {'soltype',1,'LQRstability',1};
+    iMPC = TMPCController(model,N,option);
+    % Explicit TMPC controller construction
+    eMPC = iMPC.toExplicit;
+    % Depict indices
+    figure, eMPC.indexPartition
+    figure, hold on, eMPC.partition.plot, depictIndices(eMPC, [1 : 10 : 150])
+    figure, eMPC.partition.plot, depictIndices(eMPC, [1,50,100,150], gcf)
+    figure, hold on
+    eMPC.partition.Set(1).plot, eMPC.partition.Set(3).plot, eMPC.partition.Set(5).plot
