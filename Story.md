@@ -5,6 +5,11 @@ We are proudly announcing reached milestones:
 
 The reviewers accepted our paper introducing the MPT+ to be presented at [the 24th International Conference on Process Control](https://www.process-control.sk/). We are thrilled to share our current results with a wide community of experts in the field of process control and MPC design. 
 
+### The MPT+ will be presented on the PC 2023
+2023-03-15
+
+The reviewers accepted our paper introducing the MPT+ to be presented at [the 24th International Conference on Process Control](https://www.process-control.sk/). We are thrilled to share our current results with a wide community of experts in the field of process control and MPC design. 
+
 ###  Initial relese of MPT+ shipped on the Pi-Day
 2023-03-14
 
