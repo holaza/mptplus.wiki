@@ -47,7 +47,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
     stairs([0,Nsim],[0;0],'k--')
     stairs([0:Nsim],ClosedLoopData.X(1,:))
     stairs([0:Nsim],ClosedLoopData.X(2,:))
-    figure(2),hold on, box on, grid on, xlabel('k'), xlabel('States u(k)')
+    figure(2),hold on, box on, grid on, xlabel('k'), xlabel('Inputs u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
 **Warning:** Note, function `.simulate` works only for compact evaluation of control action (for `solType == 1`). 
