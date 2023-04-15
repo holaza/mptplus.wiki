@@ -32,12 +32,10 @@ Example on how to construct and evaluate Tube MPC controller:
 
 **Warning:** The current version of MPTplus always displays for explicit Tube MPC controller confusing information on the prediction horizon _N_=1, although the controller is constructed correctly for any value of _N_.
 
-
 ### How to evaluate the closed-loop simulation of control
 For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop simulation of the Tube MPC controller is evaluated by:
 
     % Closed-loop simulation
-    % Note, function ".simulate" works only for solType == 1
     Nsim = 12; % Number of simulation steps
     implicit_loop = ClosedLoop(iMPC, model)
     explicit_loop = ClosedLoop(eMPC, model)
@@ -50,10 +48,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
     figure(2),hold on, box on, grid on, xlabel('Control steps k'), ylabel('Control inputs u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-**Warning:** Note, function `.simulate` works only for compact evaluation of control action (for `solType == 1`). 
-
-
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_Figure_ClosedLoopTMPC.jpg)
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_ClosedLoopTMPC.jpg)
 
     %% FIGURE: Closed-loop Tube MPC
     figure(1)
@@ -105,6 +100,33 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
     % Input constraints
     Uconservative = iMPC.TMPCparams.Uset
     figure, Uconservative.plot()
+    % Disturbances
+    Wset = iMPC.TMPCparams.Wset
+    figure, Wset.plot()
+
+![Figure: Tube MPC design sets](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_TMPCdesignSets.jpg)
+
+    figure(1)
+    % System states
+    subplot(2,2,1), hold on, box on, grid on 
+    xlabel('System state x_1'), ylabel('System state x_2'), title('System states X')
+    Xconservative.plot('Color',[0, 0.6, 0.6])
+    plot(0,0,'kx','MarkerSize',5) % origin
+    % Control input
+    subplot(2,2,2), hold on, box on, grid on 
+    xlabel('Control inputstate u'), ylabel('[--]'), title('Control input U')
+    Uconservative.plot('Color',[0, 0.6, 0.6])
+    plot(0,0,'kx','MarkerSize',5) % origin
+    % Disturbances
+    subplot(2,2,3), hold on, box on, grid on 
+    xlabel('Disturbance d_1'), ylabel('Disturbance d_2'), title('Disturbances')
+    iMPC.TMPCparams.Wset.plot('Color',[0, 0.6, 0.6])
+    plot(0,0,'kx','MarkerSize',5) % origin
+    % Tube
+    subplot(2,2,4), hold on, box on, grid on 
+    xlabel('System state x_1'), ylabel('System state x_2'), title('Tube')
+    Tube.plot('Color',[0, 0.6, 0.6])
+    plot(0,0,'kx','MarkerSize',5) % origin
 
 ### How to get the internal feedback controller and the associated terminal penalty and terminal set
 For the given uncertain LTI `model` and prediction horizon `N`, get the internal feedback (discrete-time LQ-optimal) controller, corresponding terminal penalty (Lyapunov) matrix, and the associated terminal set, and plot them (if applicable):
@@ -146,6 +168,59 @@ Evaluation of the compact control input _u(0)_:
     x0 = [-5; -2]; % Initial condition
     ux_implicit = iMPC.evaluate(x0) % Implicit MPC evaluation
     ux_explicit = eMPC.evaluate(x0) % Explicit MPC evaluation
+
+### Closed-loop Tube MPC control using the particular variables of the feedback control law
+Example on how to construct and evaluate Tube MPC controller using the particular variables of the feedback control law:
+
+    % Closed-loop simulation for solType == 0
+    % LTI system
+    model = ULTISystem('A', [1, 1; 0, 1], 'B', [0.5; 1], 'E', [1, 0; 0, 1]);
+    model.u.min = [-1];
+    model.u.max = [ 1];
+    model.x.min = [-200; -2]; 
+    model.x.max = [ 200;  2];
+    model.d.min = [-0.1; -0.1]; 
+    model.d.max = [ 0.1;  0.1];
+    % Penalty functions
+    model.x.penalty = QuadFunction(diag([1, 1]));
+    model.u.penalty = QuadFunction(diag([0.01]));
+    % Prediction horizon
+    N = 9;
+    % Include the LQR-based terminal penalty and set for compact control law
+    option = {'LQRstability',1, 'solType',0};
+    % Construct Tube MPC controller
+    iMPC_expanded = TMPCController(model,N,option)
+    % Explicit TMPC controller construction
+    eMPC_expanded = iMPC_expanded.toExplicit
+    % TMPC evaluation
+    x0 = [ -5; -2 ]; % Initial condition
+    Nsim = 12; % Number of simulation steps
+    implicit_loop = ClosedLoop(iMPC_expanded, model)
+    ClosedLoopData = iMPC_expanded.simulate(x0, Nsim) % Implicit Tube MPC
+    % ClosedLoopData = eMPC_expanded.simulate(x0, Nsim) % Explicit Tube MPC
+    for k = 1 : Nsim, w(:,k) = iMPC_expanded.TMPCparams.Wset.randomPoint; end % Fixed sequence of disturbances
+    ClosedLoopData = iMPC_expanded.simulate(x0, Nsim, w) % Implicit Tube MPC
+    % ClosedLoopData = eMPC_expanded.simulate(x0, Nsim, w) % Explicit Tube MPC
+    figure(1),hold on, box on, grid on, xlabel('k'), ylabel('System states x(k)')
+    stairs([0:Nsim],ClosedLoopData.X(1,:))
+    stairs([0:Nsim],ClosedLoopData.X(2,:))
+    stairs([0,Nsim],[0;0],'k--')
+    figure(2),hold on, box on, grid on, xlabel('k'), ylabel('Control inputs u(k)')
+    stairs([0:Nsim-1],ClosedLoopData.U(1,:))
+
+![Figure: Closed-loop Tube MPC design sets](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_ClosedLoopTMPCdesignSets.jpg)
+
+    %% FIGURE: Closed-loop Tube MPC design sets
+    figure(1), hold on, box on, title('Closed-loop Tube MPC'), xlabel('x_1'), ylabel('x_2')
+    plot(ClosedLoopData.Xnominal(1,:),ClosedLoopData.Xnominal(2,:),'kx:','LineWidth', 2, 'MarkerSize', 6)
+    plot(ClosedLoopData.X(1,:),ClosedLoopData.X(2,:),'k*--','LineWidth', 2, 'MarkerSize', 6)
+    plot( model.x.terminalSet, 'Color',[0, 0.6, 0.6] )
+    for k = 1 : size(ClosedLoopData.Xnominal,2)
+        plot( iMPC.TMPCparams.Tube + [ ClosedLoopData.Xnominal(:,k) ], 'Color',[0, 0.8, 0.6] )
+    end
+    plot(ClosedLoopData.Xnominal(1,:),ClosedLoopData.Xnominal(2,:),'kx:','LineWidth', 2, 'MarkerSize', 6)
+    plot(ClosedLoopData.X(1,:),ClosedLoopData.X(2,:),'k*--','LineWidth', 2, 'MarkerSize', 6)
+    legend('nominal states','uncertain states','terminal set','tube')
 
 ### How to plot the partition, PWA feedback law, and PWQ cost function of the explicit Tube MPC controller
 For the given uncertain LTI `model` and prediction horizon `N`, plot, if applicable, the partition (explicit solution map/domain of the optimization problem), PWA feedback law, and PWQ cost function of the explicit Tube MPC controller run:
