@@ -28,9 +28,9 @@ Example on how to construct and evaluate Tube MPC controller:
     [ u, feasible ] = iMPC.evaluate(x0) % Feasibility check
     [ u, feasible ] = eMPC.evaluate(x0) % Feasibility check
 
-**Note:** If the value of the parameter `LQRstability` is set to `0`, then no terminal penalty and terminal set are automatically computed. The user is expected to set his/her own terminal penalty and terminal set or remain them empty. 
+**Note:** If the value of the parameter `LQRstability` is set to `0`, then no terminal penalty and terminal set are automatically computed. The user is expected to set his/her own terminal penalty and terminal set or remain empty. 
 
-**Warning:** the current version of MPTplus always displays for explicit Tube MPC controller confusing information on the prediction horizon _N_=1, although the controller is constructed correctly for any value of _N_.
+**Warning:** The current version of MPTplus always displays for explicit Tube MPC controller confusing information on the prediction horizon _N_=1, although the controller is constructed correctly for any value of _N_.
 
 
 ### How to evaluate the closed-loop simulation of control
