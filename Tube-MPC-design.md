@@ -52,6 +52,36 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
 
 **Warning:** Note, function `.simulate` works only for compact evaluation of control action (for `solType == 1`). 
 
+
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_Figure_ClosedLoopTMPC.jpg)
+
+    %% FIGURE: Closed-loop Tube MPC
+    figure(1)
+    % System state x1
+    subplot(3,1,1), hold on, box on, grid on 
+    xlabel('Control steps k'), ylabel('System state x_1(k)'), title('Closed-loop Tube MPC')
+    stairs([0:Nsim],ClosedLoopData.X(1,:))
+    stairs([0,Nsim],[0;0],'k:')
+    legend('x_1','Location','SouthEast')
+    axis([0, Nsim, -7.5, 0.5])
+    % System state x2
+    subplot(3,1,2), hold on, box on, grid on 
+    xlabel('Control steps k'), ylabel('System state x_2(k)')
+    stairs([0:Nsim],ClosedLoopData.X(2,:))
+    stairs([0,Nsim],[model.x.min(2);model.x.min(2)],'k--')
+    stairs([0,Nsim],[model.x.max(2);model.x.max(2)],'k-.')
+    stairs([0,Nsim],[0;0],'k:')
+    legend('x_2','x_{2,min}','x_{2,max}','Location','Best')
+    axis([0, Nsim, model.x.min(2)-0.5, model.x.max(2)+0.5])
+    % Control inputs u
+    subplot(3,1,3), hold on, box on, grid on 
+    xlabel('Control steps k'), ylabel('Control inputs u(k)')
+    stairs([0:Nsim-1],ClosedLoopData.U(1,:))
+    stairs([0,Nsim-1],[model.u.min;model.u.min],'k--')
+    stairs([0,Nsim-1],[model.u.max;model.u.max],'k-.')
+    legend('u','u_{min}','u_{max}','Location','SouthWest')
+    axis([0, Nsim-1, model.u.min-0.1, model.u.max+0.1])
+
 ### How to construct an explicit Tube MPC controller
 For the given uncertain LTI `model` and prediction horizon `N`, enable/disable (potentially time-consuming) construction of the explicit Tube MPC controller by:
 
