@@ -38,6 +38,6 @@ BibTex entry for use in Latex with:
 
 ## Further reading
 
-
-* [Story of MPT+](https://github.com/holaza/mptplus/wiki/Story)
 * [Multi-Parametric Toolbox (MPT)](https://www.mpt3.org/)
+* [Reachability Analysis and Control Synthesis for Uncertain Linear Systems in MPT](https://github.com/holaza/mptplus/wiki/UncertainSystems)
+* [Story of MPT+](https://github.com/holaza/mptplus/wiki/Story)
