@@ -106,6 +106,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
 
 ![Figure: Tube MPC design sets](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_TMPCdesignSets.jpg)
 
+    %% FIGURE: Tube MPC design sets
     figure(1)
     % System states
     subplot(2,2,1), hold on, box on, grid on 
