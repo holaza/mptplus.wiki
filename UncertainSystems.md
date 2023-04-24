@@ -232,36 +232,5 @@ which also returns the feasibility flag and a structure containing information a
     % Initial condition
     x0 = [-5; -3];
     % Robust MPC evaluation
-    [u0, feasible, mpc] = robustMPC.evaluate(    x0)%% DEMO
-    % ULTI System
-    A = [1.5, 0; 1, -1.5];
-    B = [1; 0];
-    model = ULTISystem('A', A, 'B', B)
-    model.x.min = [ -10; -10 ];
-    model.x.max = [  10;  10 ];
-    model.u.min = -5;
-    model.u.max =  5;
-    model.d.min = [ -0.1; -0.1 ];
-    model.d.max = [  0.1;  0.1 ];
-    Cinf = model.invariantSet();
-    % Penalty functions
-    Q = [ 1 0; 0 1 ];
-    R = [ 1 ];
-    model.x.penalty = QuadFunction(Q); 
-    model.u.penalty = QuadFunction(R);
-    % Terminal penalty
-    P = model.LQRPenalty;
-    model.x.with('terminalPenalty');
-    model.x.terminalPenalty = P;
-    % Terminal set
-    Tset = model.LQRSet;
-    model.x.with('terminalSet');
-    model.x.terminalSet = Tset;
-    % Prediction horizon
-    N = 5; 
-    % Robust MPC construction
-    robustMPC = MPCController(model,N
-    % Initial condition
-    x0 = [-5; -3];
-    % Robust MPC evaluation
     [u0, feasible, mpc] = robustMPC.evaluate(x0)
+
