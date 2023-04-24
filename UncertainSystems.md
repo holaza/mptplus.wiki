@@ -198,7 +198,7 @@ If required, an extended solution can be obtained by:
 
 which also returns the feasibility flag and a structure containing information about the optimal solution, such as the value of the cost function in `mpc.cost` and the open-loop profile of control inputs in `mpc.U`.
 
-### Robust MPC design DEMO:
+## Robust MPC design DEMO:
 
     %% DEMO
     % ULTI System
