@@ -9,7 +9,7 @@ This features were presented in:
 
 The uncertain linear time-invariant system can be constructed as:
 
-    model = ULTIsystem('A',A, 'B',B, 'E',E)
+    model = ULTISystem('A',A, 'B',B, 'E',E)
 
 Note, the vertices of the polytopic uncertainty can be specified as a cell array, i.e., `A = {A1, A2, ..., An}` and `B = {B1, B2, ..., Bm}`. The _E_ matrix can be omitted, in which case _E = I_.
 
@@ -104,7 +104,7 @@ The `X`, `U`, and `D` arguments allow the users to specify particular sets _X_, 
 ## Demo:
 Here we state the full demo example:
 
-    model = ULTIsystem('A', [0.5, 0; 1, -0.5])
+    model = ULTISystem('A', [0.5, 0; 1, -0.5])
     model.d.min = [-1; -1]
     model.d.max = [1, 1]
     X = Polyhedron('lb', [-10;-10], 'ub', [10;10])
@@ -146,7 +146,7 @@ Here we state the whole demo example to compute the maximal robust control invar
 
     A = [1.5, 0; 1, -1.5]
     B = [1; 0]
-    model = ULTIsystem('A', A, 'B', B)
+    model = ULTISystem('A', A, 'B', B)
     model.x.min = [-10; -10]
     model.x.max = [10; 10]
     model.u.min = -5
@@ -159,7 +159,7 @@ Here we state the whole demo example to compute the maximal robust control invar
 As a second example, consider an autonomous uncertain LTI system with polytopic uncertainty represented by the vertices of matrix _A_ stated in cell array `Aunc`. The maximal positive invariant set is computed:
 
     Aunc = {[0.50;1-0.5], [10;1-0.5]}
-    model = ULTIsystem('A',Aunc)
+    model = ULTISystem('A',Aunc)
     model.x.min = [-10; -10]
     model.x.max = [10; 10]
     Oinf = model.invariantSet()
@@ -197,3 +197,71 @@ If required, an extended solution can be obtained by:
     [u0,feasible,mpc] = ctrl.evaluate(x0)
 
 which also returns the feasibility flag and a structure containing information about the optimal solution, such as the value of the cost function in `mpc.cost` and the open-loop profile of control inputs in `mpc.U`.
+
+### Robust MPC design DEMO:
+
+    %% DEMO
+    % ULTI System
+    A = [1.5, 0; 1, -1.5];
+    B = [1; 0];
+    model = ULTISystem('A', A, 'B', B)
+    model.x.min = [ -10; -10 ];
+    model.x.max = [  10;  10 ];
+    model.u.min = -5;
+    model.u.max =  5;
+    model.d.min = [ -0.1; -0.1 ];
+    model.d.max = [  0.1;  0.1 ];
+    Cinf = model.invariantSet();
+    % Penalty functions
+    Q = [ 1 0; 0 1 ];
+    R = [ 1 ];
+    model.x.penalty = QuadFunction(Q); 
+    model.u.penalty = QuadFunction(R);
+    % Terminal penalty
+    P = model.LQRPenalty;
+    model.x.with('terminalPenalty');
+    model.x.terminalPenalty = P;
+    % Terminal set
+    Tset = model.LQRSet;
+    model.x.with('terminalSet');
+    model.x.terminalSet = Tset;
+    % Prediction horizon
+    N = 5; 
+    % Robust MPC construction
+    robustMPC = MPCController(model,N)
+    % Initial condition
+    x0 = [-5; -3];
+    % Robust MPC evaluation
+    [u0, feasible, mpc] = robustMPC.evaluate(    x0)%% DEMO
+    % ULTI System
+    A = [1.5, 0; 1, -1.5];
+    B = [1; 0];
+    model = ULTISystem('A', A, 'B', B)
+    model.x.min = [ -10; -10 ];
+    model.x.max = [  10;  10 ];
+    model.u.min = -5;
+    model.u.max =  5;
+    model.d.min = [ -0.1; -0.1 ];
+    model.d.max = [  0.1;  0.1 ];
+    Cinf = model.invariantSet();
+    % Penalty functions
+    Q = [ 1 0; 0 1 ];
+    R = [ 1 ];
+    model.x.penalty = QuadFunction(Q); 
+    model.u.penalty = QuadFunction(R);
+    % Terminal penalty
+    P = model.LQRPenalty;
+    model.x.with('terminalPenalty');
+    model.x.terminalPenalty = P;
+    % Terminal set
+    Tset = model.LQRSet;
+    model.x.with('terminalSet');
+    model.x.terminalSet = Tset;
+    % Prediction horizon
+    N = 5; 
+    % Robust MPC construction
+    robustMPC = MPCController(model,N
+    % Initial condition
+    x0 = [-5; -3];
+    % Robust MPC evaluation
+    [u0, feasible, mpc] = robustMPC.evaluate(x0)
