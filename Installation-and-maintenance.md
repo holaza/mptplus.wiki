@@ -1,7 +1,7 @@
 ### Prerequisites
 
 MATLAB R2022a or later. 
-MPTplus is not a stand-alone toolbox, as it extends the [https://www.mpt3.org/](MPT toolbox). As a consequence, MPTplus depends on MPT and its dependencies. 
+MPTplus is not a stand-alone toolbox, as it extends the [MPT toolbox](https://www.mpt3.org/). As a consequence, MPTplus depends on MPT and its dependencies. 
 
 ### Installation instructions
 
