@@ -1,15 +1,18 @@
 ### Prerequisites
 
 MATLAB R2022a or later. 
-MPTplus is not a stand-alone toolbox, as it extends the MPT toolbox. As the consequence, MPTplus depends on MPT and its dependencies. 
+MPTplus is not a stand-alone toolbox, as it extends the [https://www.mpt3.org/](MPT toolbox). As a consequence, MPTplus depends on MPT and its dependencies. 
 
 ### Installation instructions
 
-We strongly recommend installing MPTplus using a [tbxManager](https://www.tbxmanager.com/) by typing in Command Window:
+We strongly recommend installing MPTplus using a [tbxManager](https://www.tbxmanager.com/) by typing:
 
-`tbxmanager install mptplus`
+    tbxmanager install mptplus
 
-Otherwise, [download the latest release](https://github.com/holaza/mptplus/releases) of the MPTplus package, unpack the package in the target directory, and set and save the corresponding path in MATLAB.
+Otherwise, [download the latest release](https://github.com/holaza/mptplus/releases) of the MPTplus package, unpack the package in the target directory, and set and save the corresponding path in MATLAB. In `MATLAB` `Command Window` call:
+
+    urlwrite('https://uiam.sk/~oravec/mptplus/install_mptplus.m','install_mptplus.m');
+    install_mptplus
 
 ###  Updating
 
@@ -24,4 +27,4 @@ If you wish to uninstall MPTplus call:
 `tbxmanager uninstall mptplus`
 
 ##  Changelog
-* [Changelog](https://github.com/holaza/mptplus/wiki/Changelog)
+* [Changelog](https://github.com/holaza/mptplus_dev/wiki/Changelog)
