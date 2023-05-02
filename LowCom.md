@@ -10,7 +10,7 @@ The polynomial approximation of the designed Explicit MPC piece-wise affine (PWA
 ## Low-Complexity Explicit MPC
 Let us consider the following model of the system, along with the corresponding constraints, penalty settings, and the prediction horizon:
     
-     model = LTIsystem('A', [1 1; 0 1], 'B', [1; 0.5])
+     model = LTISystem('A', [1 1; 0 1], 'B', [1; 0.5])
      model.x.min = [-5; -5], model.x.max = [5, 5]
      model.u.min = -1, model.u.max = 1
      model.x.penalty = QuadFunction(eye(2))
