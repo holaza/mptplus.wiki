@@ -142,6 +142,14 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the internal
     X_N = model.x.terminalSet
     figure, X_N.plot()
 
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_terminal_set.jpg)
+
+    %% FIGURE: Terminal set
+    figure(1), hold on, box on, grid on 
+    xlabel('System state x_1'), ylabel('System state x_2'), title('Terminal set X_N')
+    X_N.plot('Color',[0, 0.6, 0.6]) % Terminal set
+    plot(0,0,'kx','MarkerSize',5) % origin
+
 ### How to return the particular variables of the feedback control law
 For given feedback control law: _u(0) = u_opt + K*( x(0) - x_opt )_ , switch between returning the compact control input _u(0)_ and the vector of the particular variables _u_opt_ and _x_opt_ using the option `solType` - `{0/1}`. 
 For the given uncertain LTI `model` and prediction horizon `N`, evaluate the vector of the particular variables _u_opt_ and _x_opt_:
@@ -237,6 +245,48 @@ For the given uncertain LTI `model` and prediction horizon `N`, plot, if applica
     figure, eMPC.partition.plot()
     figure, eMPC.feedback.fplot()
     figure, eMPC.cost.fplot()
+
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_explicit_partition.jpg)
+
+    %% FIGURE: Explicit partition 
+    figure(1), hold on, box on, grid on
+    % eMPC.partition.plot('Color',[0, 0.6, 0.6])
+    xlabel('System state x_1'), ylabel('System state x_2'), title('Explicit partition')
+    plot(0,0,'kx','MarkerSize',5) % origin
+    for r = 1 : eMPC.nr
+        eMPC_F{r} = eMPC.optimizer.Set(r).Functions('primal').F;
+        if( abs (eMPC_F{r}) <= ones(eMPC.nu,eMPC.nx)*1e-6 )
+            % Saturated control action
+            eMPC.partition.Set(r).plot('Color',[0, 0.6, 0.6])
+        else
+            eMPC.partition.Set(r).plot('Color',[0, 0.8, 0.6])
+        end
+    end
+
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_feedback_law.jpg)
+
+    %% FIGURE: Explicit feedback law
+    figure(2), hold on, box on, grid on
+    xlabel('System state x_1'), ylabel('System state x_2')
+    zlabel('Control action u'), title('Feedback law')
+    plot(0,0,'kx','MarkerSize',5) % origin
+    for r = 1 : eMPC.nr
+        eMPC_F{r} = eMPC.optimizer.Set(r).Functions('primal').F;
+        if( abs (eMPC_F{r}) <= ones(eMPC.nu,eMPC.nx)*1e-6 )
+            % Saturated control action
+            eMPC.feedback.Set(r).fplot('Color',[0, 0.6, 0.6])
+        else
+            eMPC.feedback.Set(r).fplot('Color',[0, 0.8, 0.6])
+        end
+    end
+
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_cost.jpg)
+
+    %% FIGURE: Cost function
+    figure(3), hold on, box on, grid on
+    xlabel('System state x_1'), ylabel('System state x_2')
+    zlabel('Cost J'), title('Cost function')
+    eMPC.cost.fplot('Color',[0, 0.6, 0.6])
 
 **Note**, the returned output `feedback` differs in the case of the compact (_u_) and in the case of the expanded vector of the control inputs (_u_opt_,_x_opt_) determined by the value of option `solType` - `{0/1}`. The returned `partition` does not differ in the case of the compact (_u_) and in the case of the expanded vector of the control inputs (_u_opt_,_x_opt_) determined by the value of option `solType` - `{0/1}`.
 
