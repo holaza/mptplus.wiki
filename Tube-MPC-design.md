@@ -246,41 +246,25 @@ For the given uncertain LTI `model` and prediction horizon `N`, plot, if applica
     figure, eMPC.feedback.fplot()
     figure, eMPC.cost.fplot()
 
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_explicit_partition.jpg)
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_fig_explicit_partition.jpg)
 
     %% FIGURE: Explicit partition 
     figure(1), hold on, box on, grid on
     % eMPC.partition.plot('Color',[0, 0.6, 0.6])
     xlabel('System state x_1'), ylabel('System state x_2'), title('Explicit partition')
     plot(0,0,'kx','MarkerSize',5) % origin
-    for r = 1 : eMPC.nr
-        eMPC_F{r} = eMPC.optimizer.Set(r).Functions('primal').F;
-        if( abs (eMPC_F{r}) <= ones(eMPC.nu,eMPC.nx)*1e-6 )
-            % Saturated control action
-            eMPC.partition.Set(r).plot('Color',[0, 0.6, 0.6])
-        else
-            eMPC.partition.Set(r).plot('Color',[0, 0.8, 0.6])
-        end
-    end
+    eMPC.partition.plot('Color',[0, 0.6, 0.6])
 
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_feedback_law.jpg)
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_fig_feedback_law.jpg)
 
     %% FIGURE: Explicit feedback law
     figure(2), hold on, box on, grid on
     xlabel('System state x_1'), ylabel('System state x_2')
     zlabel('Control action u'), title('Feedback law')
     plot(0,0,'kx','MarkerSize',5) % origin
-    for r = 1 : eMPC.nr
-        eMPC_F{r} = eMPC.optimizer.Set(r).Functions('primal').F;
-        if( abs (eMPC_F{r}) <= ones(eMPC.nu,eMPC.nx)*1e-6 )
-            % Saturated control action
-            eMPC.feedback.Set(r).fplot('Color',[0, 0.6, 0.6])
-        else
-            eMPC.feedback.Set(r).fplot('Color',[0, 0.8, 0.6])
-        end
-    end
-
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_cost.jpg)
+    eMPC.feedback.fplot('Color',[0, 0.6, 0.6])
+    
+![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_fig_cost.jpg)
 
     %% FIGURE: Cost function
     figure(3), hold on, box on, grid on
