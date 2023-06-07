@@ -3,7 +3,7 @@ We are proudly announcing reached milestones:
 ###  The MPT+ was presented on the PC 2023
 2023-06-07
 
-We were happy to introduce the MPT+ at the talk "_Tube MPC Extension of MPT: Experimental Analysis_" delivered to the wide audience of the 24th International Conference on Process Control 2023. We appreciate the comments and feedback from the experts in the field of MPC design pushing the development of our toolbox forward. 
+We were happy to introduce the MPT+ at the talk entitled "_Tube MPC Extension of MPT: Experimental Analysis_" delivered to the wide audience of the 24th International Conference on Process Control 2023. We appreciate the comments and feedback from the experts in the field of MPC design pushing the development of our toolbox forward. 
 
 ###  New release of MPT+ 
 2023-03-31
