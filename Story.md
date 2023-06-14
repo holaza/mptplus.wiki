@@ -1,5 +1,11 @@
 We are proudly announcing reached milestones:
 
+###  New release of MPT+
+2023-06-14
+
+We introduce the polynomial approximation of the explicit MPC controllers towards the uncertain LTI systems. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
+
+
 ###  The MPT+ was presented on the PC 2023
 2023-06-07
 
