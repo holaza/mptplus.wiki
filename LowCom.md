@@ -107,7 +107,7 @@ The polynomial approximation constructed for the piece-wise affine (PWA) control
 The approximated polynomial controller can be simplified, evaluated, and plotted by typing:
      
      eMPCsimple = PolynomialMPC(EMPC)
-     u = EMPCsim.evaluate(x0)
+     u = eMPCsimple.evaluate(x0)
      eMPCsimple.plot
 
 Demo:
