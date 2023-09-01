@@ -18,7 +18,7 @@ BibTex entry for use in Latex with:
 
     @inproceedings{MPTplus,
     author = {J. Holaza and K. Kvasnicov\'{a} and E. Pavlovi\v{c}ov\'{a} and J. Oravec},
-    title = {Tube MPC Extension of MPT: Experimental Analysis (accepted)},
+    title = {Tube MPC Extension of MPT: Experimental Analysis},
     booktitle = {Proceedings of the 24th International Conference on Process Control},
     year = {2023},
     address = {{\v{S}}trbsk\'e Pleso, Slovakia},
