@@ -12,7 +12,7 @@ Disclaimer: The MPTplus is distributed under [MIT License](https://opensource.or
 
 ###  How to cite MPTplus
 
-MPTplus was presented at the [ 24th International Conference on Process Control](https://www.process-control.sk/).
+MPTplus was presented at the 24th International Conference on Process Control and is available at [IEEExplore](https://ieeexplore.ieee.org/document/10217735).
 
 BibTex entry for use in Latex with:
 
@@ -23,7 +23,8 @@ BibTex entry for use in Latex with:
     year = {2023},
     address = {{\v{S}}trbsk\'e Pleso, Slovakia},
     month = {June 6-9, 2023},
-    publisher = {Slovak University of Technology in Bratislava}
+    publisher = {Slovak University of Technology in Bratislava},
+    doi = {10.1109/PC58330.2023.10217735}
     } 
 
 ## Installation and maintenance
