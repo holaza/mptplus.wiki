@@ -1,4 +1,4 @@
-MPTplus enables the rigid Tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870). Maximal robust positive invariant sets are constructed according to: [S. V. Rakovic et al., IEEE Transactions on Automatic Control (2005): Invariant approximations of the minimal robust positively Invariant set](https://ieeexplore.ieee.org/document/1406138).
+MPTplus enables the rigid Tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870). The maximal robust positive invariant sets are constructed according to: [S. V. Rakovic et al., IEEE Transactions on Automatic Control (2005): Invariant approximations of the minimal robust positively Invariant set](https://ieeexplore.ieee.org/document/1406138).
 
 ### Construction and evaluation of Tube MPC controller
 Example on how to construct and evaluate Tube MPC controller:
