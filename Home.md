@@ -12,7 +12,7 @@ Disclaimer: The MPTplus is distributed under [MIT License](https://opensource.or
 
 ###  How to cite MPTplus
 
-MPTplus is going to be presented at the [ 24th International Conference on Process Control](https://www.process-control.sk/).
+MPTplus was presented at the [ 24th International Conference on Process Control](https://www.process-control.sk/).
 
 BibTex entry for use in Latex with:
 
