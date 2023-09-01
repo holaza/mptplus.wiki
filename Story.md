@@ -9,7 +9,8 @@ We introduce the polynomial approximation of the explicit MPC controllers toward
 ###  The MPT+ was presented on the PC 2023
 2023-06-07
 
-We were happy to introduce the MPT+ at the talk entitled "_Tube MPC Extension of MPT: Experimental Analysis_" delivered to the wide audience of [the 24th International Conference on Process Control](https://www.process-control.sk/). We appreciate the comments and feedback from the experts in the field of MPC design pushing the development of our toolbox forward. 
+We were happy to introduce the MPT+ at the talk entitled "_Tube MPC Extension of MPT: Experimental Analysis_" delivered to the wide audience of [the 24th International Conference on Process Control](https://www.process-control.sk/). We appreciate the comments and feedback from the experts in the field of MPC design pushing the development of our toolbox forward. The paper is already available online at [IEEExplore](https://ieeexplore.ieee.org/document/10217735).
+
 
 ###  New release of MPT+ 
 2023-03-31
