@@ -1,4 +1,10 @@
-We are proudly announcing reached milestones:
+We are proudly announcing the reached milestones:
+
+### The MPT+ will be presented on the CDC 2023
+
+2023-07-12
+
+The reviewers accepted our paper focused on the novel features of the MPT+ to be presented at the prestigious 62nd IEEE Conference on Decision and Control. We are thrilled to share our current results with a worldwide community of experts in the field of MPC design.
 
 ###  New release of MPT+
 2023-06-14
