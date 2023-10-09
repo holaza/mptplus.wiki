@@ -28,7 +28,7 @@ Among other updates, we introduce the brand-new framework for the explicit Tube 
 
 The reviewers accepted our paper introducing the MPT+ to be presented at [the 24th International Conference on Process Control](https://www.process-control.sk/). We are thrilled to share our current results with a wide community of experts in the field of process control and MPC design. 
 
-###  Initial relese of MPT+ shipped on the Pi-Day
+###  Initial release of MPT+ shipped on the Pi-Day
 2023-03-14
 
 After several early-stage versions, we are proudly introducing our initial stable release of MPT+. The MPT+ is freely available via [tbxManager](https://www.tbxmanager.com/) to simplify the distribution of the code. We would be happy to hear about your experience in using it. 
