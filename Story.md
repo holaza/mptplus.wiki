@@ -4,7 +4,7 @@ We are proudly announcing the reached milestones:
 
 2023-12-14
 
-We are thrilled to share the successful introduction of the MPT+ in the talk entitled "A Software Package for MPC Design and Tuning: MPT+" delivered to the wide audience of the prestigious 62nd IEEE Conference on Decision and Control in Singapore on December 14, 2023. We are grateful for the engagement and insightful feedback from experts in the field. Their valuable insights and comments will significantly enhance the further development of our toolbox. The paper will be soon available online at IEEExplore.
+We are thrilled to share the successful introduction of the MPT+ in the talk entitled "A Software Package for MPC Design and Tuning: MPT+" delivered to the wide audience of the prestigious [62nd IEEE Conference on Decision and Control](https://cdc2023.ieeecss.org/) in Singapore on December 14, 2023. We are grateful for the engagement and insightful feedback from experts in the field. Their valuable insights and comments will significantly enhance the further development of our toolbox. The paper will be soon available online at IEEExplore.
 
 
 ### The MPT+ will be presented on the CDC 2023
