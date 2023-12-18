@@ -1,6 +1,6 @@
 We are proudly announcing the reached milestones:
 
-### The MPT+ was presented on the PC 2023
+### The MPT+ was presented on the CDC 2023
 
 2023-12-14
 
