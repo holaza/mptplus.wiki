@@ -1,6 +1,6 @@
 MPTplus enables the rigid Tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870). The tube is constructed according to: [S. V. Rakovic et al., IEEE Transactions on Automatic Control (2005): Invariant approximations of the minimal robust positively Invariant set](https://ieeexplore.ieee.org/document/1406138). 
 
-Note, MPTplus enables also the implicit Tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of Tube MPC design enables handling of the large-scale systems, see [Implicit Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Implicit-Tube-MPC-design).
+**Note:** MPTplus enables also the implicit Tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of Tube MPC design enables handling of the large-scale systems, see [Implicit Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Implicit-Tube-MPC-design).
 
 ### Construction and evaluation of Tube MPC controller
 Example on how to construct and evaluate Tube MPC controller:
