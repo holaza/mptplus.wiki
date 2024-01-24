@@ -375,7 +375,7 @@ Demo:
     % Depict indices
     figure, eMPC.indexPartition
     figure, hold on, eMPC.partition.plot, depictIndices(eMPC, [1 : 10 : 150])
-    figure, eMPC.partition.plot, depictIndices(eMPC, [1,50,100,150], gcf)
+    figure, eMPC.partition.plot, depictIndices(eMPC, [1,50,100,1250], gcf)
     figure, hold on
     eMPC.partition.Set(1).plot, eMPC.partition.Set(3).plot, eMPC.partition.Set(5).plot
     depictIndices(eMPC, [1,3,5], gcf)
