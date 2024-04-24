@@ -1,4 +1,4 @@
-MPTplus enables also the implicit tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of tube MPC design enables handling of the large-scale systems, in contrast to the widely-used set-based rigid tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870), for details consult [Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Tube-MPC-design).
+MPT+ enables also the implicit tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of tube MPC design enables handling of the large-scale systems, in contrast to the widely-used set-based rigid tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870), for details consult [Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Tube-MPC-design).
 
 ### Construction and evaluation of implicit Tube MPC controller
 Example on how to construct and evaluate implicit tube MPC controller:
@@ -51,7 +51,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the associat
 
     option = {'TubeType','implicit','solType',1,'LQRstability',1}
     implicit_MPC = TMPCController(model,N,option);
-    % number of iteration for construction of implicit tube: Ns
+    % number of iterations for construction of implicit tube: Ns
     Ns = implicit_MPC.TMPCparams.Ns
     % shrinking factor of implicit tube: alpha
     alpha = implicit_MPC.TMPCparams.alpha
