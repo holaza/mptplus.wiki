@@ -17,14 +17,15 @@ MPTplus was presented at the 24th International Conference on Process Control an
 BibTex entry for use in Latex with:
 
     @inproceedings{MPTplus,
-    author = {J. Holaza and K. Kvasnicov\'{a} and E. Pavlovi\v{c}ov\'{a} and J. Oravec},
-    title = {Tube MPC Extension of MPT: Experimental Analysis},
-    booktitle = {Proceedings of the 24th International Conference on Process Control},
+    author = {J. Holaza and L. Gal\v{c}\'ikov\'a and J. Oravec and M. Kvasnica},
+    title = {A software package for MPC design and tuning: MPT+},
+    booktitle = {62nd IEEE Conference on Decision and Control},
     year = {2023},
-    address = {{\v{S}}trbsk\'e Pleso, Slovakia},
-    month = {June 6-9, 2023},
-    publisher = {Slovak University of Technology in Bratislava},
-    doi = {10.1109/PC58330.2023.10217735}
+    pages = {5682-5689},
+    address = {Singapore},
+    month = {December 13-15},
+    publisher = {IEEE},
+    doi = {[10.1109/CDC49753.2023.10383496](https://doi.org/10.1109/CDC49753.2023.10383496)}
     } 
 
 ## Installation and maintenance
