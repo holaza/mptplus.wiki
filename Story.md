@@ -1,5 +1,11 @@
 We are proudly announcing the reached milestones:
 
+###  New release of MPT+
+2024-04-24
+
+We introduce the implicit Tube MPC design enabling handling also the large-scale uncertain LTI systems. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
+
+
 ### The MPT+ was presented on the CDC 2023
 
 2023-12-14
@@ -12,6 +18,7 @@ We are thrilled to share the successful introduction of the MPT+ in the talk ent
 2023-07-12
 
 The reviewers accepted our paper focused on the novel features of the MPT+ to be presented at the prestigious 62nd IEEE Conference on Decision and Control. We are thrilled to share our current results with a worldwide community of experts in the field of MPC design.
+
 
 ###  New release of MPT+
 2023-06-14
@@ -30,15 +37,18 @@ We were happy to introduce the MPT+ at the talk entitled "_Tube MPC Extension of
 
 Among other updates, we introduce the brand-new framework for the explicit Tube MPC design, add the package for [the design and verification of low-complexity explicit MPC controllers in MPT3 - LowCom](https://github.com/holaza/mptplus/wiki/LowCom), and enable polynomial-based approximation of explicit control law. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
+
 ### The MPT+ will be presented on the PC 2023
 2023-03-15
 
 The reviewers accepted our paper introducing the MPT+ to be presented at [the 24th International Conference on Process Control](https://www.process-control.sk/). We are thrilled to share our current results with a wide community of experts in the field of process control and MPC design. 
 
+
 ###  Initial release of MPT+ shipped on the Pi-Day
 2023-03-14
 
 After several early-stage versions, we are proudly introducing our initial stable release of MPT+. The MPT+ is freely available via [tbxManager](https://www.tbxmanager.com/) to simplify the distribution of the code. We would be happy to hear about your experience in using it. 
+
 
 ### Behind the scene, something is prepared...
 2022-02-21
