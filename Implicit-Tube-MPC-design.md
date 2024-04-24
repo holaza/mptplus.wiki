@@ -1,11 +1,11 @@
-MPT+ enables also the implicit tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of tube MPC design enables handling of the large-scale systems, in contrast to the widely-used set-based rigid tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870), for details consult [Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Tube-MPC-design).
+MPTplus enables also the implicit tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of tube MPC design enables handling of the large-scale systems, in contrast to the widely-used set-based rigid tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870), for details consult [Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Tube-MPC-design).
 
 ### Construction and evaluation of implicit Tube MPC controller
 Example on how to construct and evaluate implicit tube MPC controller:
 
 **Note:** If the value of the parameter `TubeType` is set to `implicit`, then _implicit_ tube MPC is designed. Otherwise, by default, if the value of the parameter `TubeType` is set to `explicit`, then _explicit_ tube MPC is designed. 
 
-**Note:** Although MPT+ supports the construction of explicit/multiparametric controller from implicit tube MPC controller using a function ``toExplicit``, it does not make much sense to do so. Instead, we recommend designing non-implicit (explicit) tube MPC to be transformed into explicit/multiparametric form, when applicable. Therefore, call the function ``toExplicit`` for implicit tube MPC design only if you really want to.
+**Note:** Although MPTplus supports the construction of explicit/multiparametric controller from implicit tube MPC controller using a function ``toExplicit``, it does not make much sense to do so. Instead, we recommend designing non-implicit (explicit) tube MPC to be transformed into explicit/multiparametric form, when applicable. Therefore, call the function ``toExplicit`` for implicit tube MPC design only if you really want to.
 
 ###  Demo:
     %% TUBE MPC DESIGN
