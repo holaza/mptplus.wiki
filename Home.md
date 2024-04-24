@@ -12,7 +12,7 @@ Disclaimer: The MPTplus is distributed under [MIT License](https://opensource.or
 
 ###  How to cite MPTplus
 
-MPTplus was presented at the 24th International Conference on Process Control and is available at [IEEExplore](https://ieeexplore.ieee.org/document/10217735).
+MPTplus was presented at the 62nd IEEE Conference on Decision and Control and is available at [IEEExplore](https://ieeexplore.ieee.org/document/10383496).
 
 BibTex entry for use in Latex with:
 
@@ -25,7 +25,7 @@ BibTex entry for use in Latex with:
     address = {Singapore},
     month = {December 13-15},
     publisher = {IEEE},
-    doi = {[10.1109/CDC49753.2023.10383496](https://doi.org/10.1109/CDC49753.2023.10383496)}
+    doi = {doi.org/10.1109/CDC49753.2023.10383496}
     } 
 
 ## Installation and maintenance
