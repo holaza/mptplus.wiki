@@ -103,7 +103,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
     Uconservative = iMPC.TMPCparams.Uset
     figure, Uconservative.plot()
     % Disturbances
-    Wset = iMPC.TMPCparams.Wset
+    Wset = iMPC.TMPCparams.Pw
     figure, Wset.plot()
 
 ![Figure: Tube MPC design sets](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_TMPCdesignSets.jpg)
