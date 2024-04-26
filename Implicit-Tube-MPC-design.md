@@ -36,8 +36,12 @@ Example on how to construct and evaluate implicit tube MPC controller:
 For the given uncertain LTI model and prediction horizon N, the closed-loop simulation of the implicit tube MPC controller is evaluated by:
 
     Nsim = 12; % Number of simulation steps
-    implicit_loop = ClosedLoop(implicit_MPC, model)
-    ClosedLoopData = implicit_MPC.simulate(x0, Nsim) % Implicit Tube MPC
+    % Closed-loop data of implicit Tube MPC
+    ClosedLoopData = implicit_MPC.simulate(x0, Nsim)
+    % Closed-loop data of implicit Tube MPC
+    implicit_loop = ClosedLoop(implicit_MPC, model) 
+    ClosedLoopData = implicit_loop.simulate(x0, Nsim) 
+    % Show results
     figure(1),hold on, box on, grid on, xlabel('Control steps k'), ylabel('System states x(k)')
     stairs([0,Nsim],[0;0],'k--')
     stairs([0:Nsim],ClosedLoopData.X(1,:))
