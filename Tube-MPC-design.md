@@ -97,10 +97,10 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
     Tube = iMPC.TMPCparams.Tube
     figure, Tube.plot()
     % State constraints
-    Xconservative = iMPC.TMPCparams.Xset
+    Xconservative = iMPC.TMPCparams.Px_robust
     figure, Xconservative.plot()
     % Input constraints
-    Uconservative = iMPC.TMPCparams.Uset
+    Uconservative = iMPC.TMPCparams.Pu_robust
     figure, Uconservative.plot()
     % Disturbances
     Wset = iMPC.TMPCparams.Pw
@@ -123,7 +123,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
     % Disturbances
     subplot(2,2,3), hold on, box on, grid on 
     xlabel('Disturbance d_1'), ylabel('Disturbance d_2'), title('Disturbances')
-    iMPC.TMPCparams.Wset.plot('Color',[0, 0.6, 0.6])
+    Wset.plot('Color',[0, 0.6, 0.6])
     plot(0,0,'kx','MarkerSize',5) % origin
     % Tube
     subplot(2,2,4), hold on, box on, grid on 
@@ -135,13 +135,14 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
 For the given uncertain LTI `model` and prediction horizon `N`, get the internal feedback (discrete-time LQ-optimal) controller, corresponding terminal penalty (Lyapunov) matrix, and the associated terminal set, and plot them (if applicable):
 
     % TMPC controller construction
-    iMPC = TMPCController(model,N);
+    option = {'LQRstability',1, 'solType',1};
+    iMPC = TMPCController(model,N,option)
     % K: u(0) = u_opt + K*( x(0) - x_opt )
     K = iMPC.TMPCparams.K
     % Terminal penalty: P > 0
-    P = model.x.terminalPenalty.weight
+    P = iMPC.model.x.terminalPenalty.weight
     % Terminal set: X_N
-    X_N = model.x.terminalSet
+    X_N = iMPC.model.x.terminalSet
     figure, X_N.plot()
 
 ![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_terminal_set.jpg)
@@ -207,9 +208,10 @@ Example on how to construct and evaluate Tube MPC controller using the particula
     x0 = [ -5; -2 ]; % Initial condition
     Nsim = 12; % Number of simulation steps
     implicit_loop = ClosedLoop(iMPC_expanded, model)
+    % explicit_loop = ClosedLoop(eMPC_expanded, model) % TODO: DOES NOT WORK
     ClosedLoopData = iMPC_expanded.simulate(x0, Nsim) % Implicit Tube MPC
     % ClosedLoopData = eMPC_expanded.simulate(x0, Nsim) % Explicit Tube MPC
-    for k = 1 : Nsim, w(:,k) = iMPC_expanded.TMPCparams.Wset.randomPoint; end % Fixed sequence of disturbances
+    for k = 1 : Nsim, w(:,k) = iMPC_expanded.TMPCparams.Pw.randomPoint; end % Fixed sequence of disturbances
     ClosedLoopData = iMPC_expanded.simulate(x0, Nsim, w) % Implicit Tube MPC
     % ClosedLoopData = eMPC_expanded.simulate(x0, Nsim, w) % Explicit Tube MPC
     figure(1),hold on, box on, grid on, xlabel('k'), ylabel('System states x(k)')
@@ -225,7 +227,7 @@ Example on how to construct and evaluate Tube MPC controller using the particula
     figure(1), hold on, box on, title('Closed-loop Tube MPC'), xlabel('x_1'), ylabel('x_2')
     plot(ClosedLoopData.Xnominal(1,:),ClosedLoopData.Xnominal(2,:),'kx:','LineWidth', 2, 'MarkerSize', 6)
     plot(ClosedLoopData.X(1,:),ClosedLoopData.X(2,:),'k*--','LineWidth', 2, 'MarkerSize', 6)
-    plot( model.x.terminalSet, 'Color',[0, 0.6, 0.6] )
+    plot( iMPC_expanded.model.x.terminalSet, 'Color',[0, 0.6, 0.6] )
     for k = 2 : size(ClosedLoopData.Xnominal,2)
         plot( iMPC_expanded.TMPCparams.Tube + [ ClosedLoopData.Xnominal(:,k) ], 'Color',[0, 0.8, 0.6] )
     end
@@ -377,7 +379,7 @@ Demo:
     % Depict indices
     figure, eMPC.indexPartition
     figure, hold on, eMPC.partition.plot, depictIndices(eMPC, [1 : 10 : 150])
-    figure, eMPC.partition.plot, depictIndices(eMPC, [1,50,100,1250], gcf)
+    figure, eMPC.partition.plot, depictIndices(eMPC, [1,50,100,120], gcf)
     figure, hold on
     eMPC.partition.Set(1).plot, eMPC.partition.Set(3).plot, eMPC.partition.Set(5).plot
     depictIndices(eMPC, [1,3,5], gcf)
