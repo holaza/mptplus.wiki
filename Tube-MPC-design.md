@@ -1,6 +1,6 @@
 MPTplus enables, by default, the rigid Tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870). The tube is constructed according to: [S. V. Rakovic et al., IEEE Transactions on Automatic Control (2005): Invariant approximations of the minimal robust positively Invariant set](https://ieeexplore.ieee.org/document/1406138).
 
-**Note:** MPTplus enables also the implicit Tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of Tube MPC design enables handling of the large-scale systems, see [Implicit Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Implicit-Tube-MPC-design).
+**Note:** MPTplus also enables the implicit Tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of Tube MPC design enables handling of the large-scale systems, see [Implicit Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Implicit-Tube-MPC-design).
 
 ### Construction and evaluation of Tube MPC controller
 Example on how to construct and evaluate Tube MPC controller:
@@ -20,29 +20,43 @@ Example on how to construct and evaluate Tube MPC controller:
     % Prediction horizon
     N = 9;
     option = {'soltype',1,'LQRstability',1}
+    % Construct Tube MPC controller
     iMPC = TMPCController(model,N,option)
-    % Explicit TMPC controller construction
-    eMPC = iMPC.toExplicit
-    % TMPC evaluation
     x0 = [ -5; -2 ]; % Initial condition
-    u_implicit = iMPC.evaluate(x0) % Implicit MPC evaluation
-    u_explicit = eMPC.evaluate(x0)  % Explicit MPC evaluation
+    u = iMPC.evaluate(x0) % Tube MPC evaluation
     [ u, feasible ] = iMPC.evaluate(x0) % Feasibility check
-    [ u, feasible ] = eMPC.evaluate(x0) % Feasibility check
 
 **Note:** If the value of the parameter `LQRstability` is set to `0`, then no terminal penalty and terminal set are automatically computed. The user is expected to set his/her own terminal penalty and terminal set or remain empty. 
 
+
+### How to construct an explicit Tube MPC controller
+For the given uncertain LTI `model` and prediction horizon `N`, enable/disable (potentially time-consuming) construction of the explicit Tube MPC controller by:
+
+    % Explicit TMPC controller construction
+    eMPC = iMPC.toExplicit
+    % TMPC evaluation
+    x0 = [-5; -2]; % Initial condition
+    u = eMPC.evaluate(x0)  % Explicit MPC evaluation
+
+
 **Warning:** The current version of MPTplus always displays for explicit Tube MPC controller confusing information on the prediction horizon _N_=1, although the controller is constructed correctly for any value of _N_.
+
 
 ### How to evaluate the closed-loop simulation of control
 For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop simulation of the Tube MPC controller is evaluated by:
 
+
     % Closed-loop simulation
+    % Note, function ".simulate" works only for solType == 1
+    TMPC = iMPC % Implicit Tube MPC
+    % TMPC = eMPC % Explicit Tube MPC
     Nsim = 12; % Number of simulation steps
-    implicit_loop = ClosedLoop(iMPC, model)
-    explicit_loop = ClosedLoop(eMPC, model)
-    ClosedLoopData = iMPC.simulate(x0, Nsim) % Implicit Tube MPC
-    % ClosedLoopData = eMPC.simulate(x0, Nsim) % Explicit Tube MPC
+    % Closed-loop data of Tube MPC 
+    ClosedLoopData = TMPC.simulate(x0, Nsim) 
+    % Closed-loop data of Tube MPC for any model
+    closed_loop_object = ClosedLoop(TMPC, model) 
+    ClosedLoopData = closed_loop_object.simulate(x0, Nsim) 
+    % Show results
     figure(1),hold on, box on, grid on, xlabel('Control steps k'), ylabel('System states x(k)')
     stairs([0,Nsim],[0;0],'k--')
     stairs([0:Nsim],ClosedLoopData.X(1,:))
@@ -79,14 +93,8 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
     legend('u','u_{min}','u_{max}','Location','SouthWest')
     axis([0, Nsim-1, model.u.min-0.1, model.u.max+0.1])
 
-### How to construct an explicit Tube MPC controller
-For the given uncertain LTI `model` and prediction horizon `N`, enable/disable (potentially time-consuming) construction of the explicit Tube MPC controller by:
+**Note**, the returned output of function/method `simulate` is not supported for the case of the expanded vector of the control inputs (_u_opt_,_x_opt_) determined by the value of option `solType` - `{0/1}`. 
 
-    % Explicit TMPC controller construction
-    eMPC = iMPC.toExplicit
-    % TMPC evaluation
-    x0 = [-5; -2]; % Initial condition
-    u = eMPC.evaluate(x0)  % Explicit MPC evaluation
 
 ### How to get the tube and the associated sets
 For the given uncertain LTI `model` and prediction horizon `N`, get (approximated) minimum robust positive invariant set (the tube), sets of the conservative state and input constraints, and plot them (if applicable):
@@ -131,6 +139,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
     Tube.plot('Color',[0, 0.6, 0.6])
     plot(0,0,'kx','MarkerSize',5) % origin
 
+
 ### How to get the internal feedback controller and the associated terminal penalty and terminal set
 For the given uncertain LTI `model` and prediction horizon `N`, get the internal feedback (discrete-time LQ-optimal) controller, corresponding terminal penalty (Lyapunov) matrix, and the associated terminal set, and plot them (if applicable):
 
@@ -152,6 +161,8 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the internal
     xlabel('System state x_1'), ylabel('System state x_2'), title('Terminal set X_N')
     X_N.plot('Color',[0, 0.6, 0.6]) % Terminal set
     plot(0,0,'kx','MarkerSize',5) % origin
+
+**Note:** The terminal set (`terminalSet`) is not stored directly in the object of the system model `model` (`ULTISystem`), but the terminal set is stored in the object of the Tube MPC controller `iMPC` (`TubeMPCController`) in its parameter/property `model` (`ULTISystem`). This feature prevents misunderstanding when designing the LQR-based terminal set (for `LTISystem`) above the uncertain LTI system (`ULTISystem`). 
 
 ### How to return the particular variables of the feedback control law
 For given feedback control law: _u(0) = u_opt + K*( x(0) - x_opt )_ , switch between returning the compact control input _u(0)_ and the vector of the particular variables _u_opt_ and _x_opt_ using the option `solType` - `{0/1}`. 
@@ -287,6 +298,7 @@ The constructed explicit Tube MPC controller can be reduced without optimality l
     % Setup for explicit compact control input 
     option = {'solType',1}
     % TMPC controller construction
+    N = 3; % Prediction horizon
     iMPC = TMPCController(model,N,option)
     % Explicit TMPC controller construction
     eMPC = iMPC.toExplicit
@@ -301,6 +313,7 @@ The separation-based method targets to reduce the complexity by removing all cri
     % Setup for explicit compact control input 
     option = {'solType',1}
     % TMPC controller construction
+    N = 3; % Prediction horizon
     iMPC = TMPCController(model,N,option)
     % Explicit TMPC controller construction
     eMPC = iMPC.toExplicit
@@ -350,10 +363,12 @@ It is also possible to include so-called _delta-u constraints_, i.e., the constr
     % Explicit TMPC controller construction
     eMPC = iMPC.toExplicit;
     % TMPC evaluation
-    x0 = [1; -1];
-    u_prev = 0;
-    [u, feasible] = iMPC.evaluate(x0,'u.previous', u_prev) % Feasibility check
-    [u, feasible] = eMPC.evaluate(x0,'u.previous', u_prev) % Feasibility check
+    x0 = [1; -1]; % Initial condition
+    u_prev = 0; % Initialize control inputs
+    TMPC = iMPC % Implicit Tube MPC
+    % TMPC = eMPC % Explicit Tube MPC
+    [u, feasible] = TMPC.evaluate(x0,'u.previous', u_prev) % Feasibility check
+
 
 ### Example on how to show indexed partition:
 It is also possible to depict the indices of individual critical regions (for more details see: `help depictIndices`):
