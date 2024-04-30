@@ -9,7 +9,7 @@ We strongly recommend installing MPTplus using a [tbxManager](https://www.tbxman
 
     tbxmanager install mptplus
 
-Otherwise, [download the latest release](https://github.com/holaza/mptplus/releases) of the MPTplus package, unpack the package in the target directory, and set and save the corresponding path in MATLAB. In `MATLAB`, in its `Command Window` call:
+Otherwise, manually [download the latest release](https://github.com/holaza/mptplus/releases) of the MPTplus package, unpack the package in the target directory, and set and save the corresponding path in MATLAB. Alternatively, this procedure can be automatically executed in `MATLAB`, in its `Command Window`, after navigating the path into the target folder by calling:
 
     urlwrite('https://uiam.sk/~oravec/mptplus/install_mptplus.m','install_mptplus.m');
     install_mptplus
