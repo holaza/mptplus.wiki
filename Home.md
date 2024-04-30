@@ -36,7 +36,7 @@ BibTex entry for use in Latex with:
 ## How to use MPTplus
 
 * [Tube MPC design](https://github.com/holaza/mptplus/wiki/Tube-MPC-design)
-* [Elastic Tube MPC design](https://github.com/holaza/mptplus/wiki/Elastic-Tube-MPC-design) [NEW]
+* [[NEW] Elastic Tube MPC design](https://github.com/holaza/mptplus/wiki/Elastic-Tube-MPC-design) 
 * [Implicit Tube MPC design](https://github.com/holaza/mptplus/wiki/Implicit-Tube-MPC-design)
 * [Low-Complexity Explicit MPC design (LowCom)](https://github.com/holaza/mptplus/wiki/LowCom)
 
