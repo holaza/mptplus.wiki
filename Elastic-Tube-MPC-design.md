@@ -1,9 +1,9 @@
-MPTplus enables, by default, the rigid Tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870). The tube is constructed according to: [S. V. Rakovic et al., IEEE Transactions on Automatic Control (2005): Invariant approximations of the minimal robust positively Invariant set](https://ieeexplore.ieee.org/document/1406138).
+MPTplus enables the elastic tube MPC design according to: [Rakovic et al., American Control Conference (2016): Elastic tube model predictive control](https://ieeexplore.ieee.org/abstract/document/7525471). The elastic tube MPC design enables designing the time-varying tubes (zooming in and out), in contrast to the widely-used (time invariant) rigid tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870), for details consult [Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Tube-MPC-design).
 
 **Note:** MPTplus also enables the implicit Tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of Tube MPC design enables handling of the large-scale systems, see [Implicit Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Implicit-Tube-MPC-design).
 
-### Construction and evaluation of Tube MPC controller
-Example on how to construct and evaluate Tube MPC controller:
+### Construction and evaluation of Elastic Tube MPC controller
+Example on how to construct and evaluate Elastic Tube MPC controller:
 ###  Demo:
     %% TUBE MPC DESIGN
     % LTI system
