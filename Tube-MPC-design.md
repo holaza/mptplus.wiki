@@ -47,7 +47,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
 
 
     % Closed-loop simulation
-    % Note, function ".simulate" works only for solType == 1
+    % Note, function ".simulate" works for the "ClosedLoop" object only if solType == 1
     TMPC = iMPC % Implicit Tube MPC
     % TMPC = eMPC % Explicit Tube MPC
     Nsim = 12; % Number of simulation steps
