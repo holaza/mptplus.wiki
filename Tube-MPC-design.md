@@ -93,7 +93,8 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
     legend('u','u_{min}','u_{max}','Location','SouthWest')
     axis([0, Nsim-1, model.u.min-0.1, model.u.max+0.1])
 
-**Note**, the returned output of function/method `simulate` is not supported for the case of the expanded vector of the control inputs (_u_opt_,_x_opt_) determined by the value of option `solType` - `{0/1}`. 
+
+**Note**, if the expanded vector of the control inputs (_u_opt_,_x_opt_) is enforced by the value of option `solType` = `0`, then the function/method `simulate` is not supported for the `ClosedLoop` object. 
 
 
 ### How to get the tube and the associated sets
