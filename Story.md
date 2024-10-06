@@ -1,9 +1,16 @@
 We are proudly announcing the reached milestones:
 
+
+###  New release of MPT+
+2024-10-04
+
+We introduce the Elastic Tube MPC design enabling time-varying shaping of the tube to optimize the closed-loop control performance. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
+
+
 ###  New release of MPT+
 2024-04-24
 
-To our best knowledge, we introduce the globally first publicly available framework for the implicit Tube MPC design. The implicit Tube MPC enables efficient handling of large-scale uncertain LTI systems. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
+To our best knowledge, we introduce the first globally publicly available framework for the Implicit Tube MPC design. The implicit Tube MPC enables efficient handling of large-scale uncertain LTI systems. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
 
 ### The MPT+ was presented on the CDC 2023
