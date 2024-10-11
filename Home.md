@@ -2,7 +2,9 @@
 
 MPTplus is an open-source extension of [MATLAB](https://www.mathworks.com/products/matlab.html)-based [Multi-Parametric Toolbox (MPT)](https://www.mpt3.org/) introducing various novel methods and features.
 
-[ [Read more](https://frontseat.stuba.sk/wp-content/uploads/2024/10/D2.2.-Report-on-the-software-development-activities.pdf) ]
+##  Read more
+
+[More information on MPT+](https://frontseat.stuba.sk/wp-content/uploads/2024/10/D2.2.-Report-on-the-software-development-activities.pdf) 
 
 ##  Contact
 Questions and comments should be addressed to:
