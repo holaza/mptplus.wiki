@@ -254,7 +254,7 @@ Example on how to construct and evaluate Tube MPC controller using the particula
     figure(2),hold on, box on, grid on, xlabel('k'), ylabel('Control inputs u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-![Figure: Closed-loop Elastic Tube MPC design sets](https://github.com/holaza/mptplus/assets/60359797/6be7b1fd-a092-464e-96fc-a3d44ab477d3)
+![Figure: Closed-loop Elastic Tube MPC design sets](https://github.com/user-attachments/assets/a64ed565-d30f-4c8b-8647-f71443a4024e)
 
     %% FIGURE: Closed-loop Tube MPC design sets
     figure(1), hold on, box on, title('Closed-loop Tube MPC'), xlabel('x_1'), ylabel('x_2')
