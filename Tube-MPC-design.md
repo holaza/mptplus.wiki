@@ -281,7 +281,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, plot, if applica
     plot(0,0,'kx','MarkerSize',5) % origin
     eMPC.feedback.fplot('Color',[0, 0.6, 0.6])
     
-![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/96516e36-91e7-4566-92a0-2a534ee809f4)
+![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/24175951-5dc1-4608-a086-a5e8d53ae7dd)
 
     %% FIGURE: Cost function
     figure(3), hold on, box on, grid on
