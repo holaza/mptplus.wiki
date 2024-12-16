@@ -64,7 +64,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
     figure(2),hold on, box on, grid on, xlabel('Control steps k'), ylabel('Control inputs u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_ClosedLoopTMPC.jpg)
+![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/e554c0f7-803d-4b02-8ec5-abfdcf6ac79d)
 
     %% FIGURE: Closed-loop Tube MPC
     figure(1)
@@ -115,7 +115,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get (approximate
     Wset = iMPC.TMPCparams.Pw
     figure, Wset.plot()
 
-![Figure: Tube MPC design sets](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_TMPCdesignSets.jpg)
+![Figure: Tube MPC design sets](https://github.com/user-attachments/assets/fb2a446b-836d-486d-b752-efc32479b514)
 
     %% FIGURE: Tube MPC design sets
     figure(1)
@@ -155,7 +155,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the internal
     X_N = iMPC.model.x.terminalSet
     figure, X_N.plot()
 
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_terminal_set.jpg)
+![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/d862d2c2-e790-4861-a22f-827e45f666f0)
 
     %% FIGURE: Terminal set
     figure(1), hold on, box on, grid on 
@@ -233,7 +233,7 @@ Example on how to construct and evaluate Tube MPC controller using the particula
     figure(2),hold on, box on, grid on, xlabel('k'), ylabel('Control inputs u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-![Figure: Closed-loop Tube MPC design sets](https://www.uiam.sk/~oravec/mptplus/figures/Example_figure_ClosedLoopTMPCdesignSets.jpg)
+![Figure: Closed-loop Tube MPC design sets](https://github.com/user-attachments/assets/dd08a089-07fb-4b75-ba41-211b83d08ac4)
 
     %% FIGURE: Closed-loop Tube MPC design sets
     figure(1), hold on, box on, title('Closed-loop Tube MPC'), xlabel('x_1'), ylabel('x_2')
@@ -262,7 +262,8 @@ For the given uncertain LTI `model` and prediction horizon `N`, plot, if applica
     figure, eMPC.feedback.fplot()
     figure, eMPC.cost.fplot()
 
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_fig_explicit_partition.jpg)
+![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/7cd0219d-c775-440e-aded-811b9a605123)
+
 
     %% FIGURE: Explicit partition 
     figure(1), hold on, box on, grid on
@@ -271,7 +272,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, plot, if applica
     plot(0,0,'kx','MarkerSize',5) % origin
     eMPC.partition.plot('Color',[0, 0.6, 0.6])
 
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_fig_feedback_law.jpg)
+![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/24175951-5dc1-4608-a086-a5e8d53ae7dd)
 
     %% FIGURE: Explicit feedback law
     figure(2), hold on, box on, grid on
@@ -280,7 +281,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, plot, if applica
     plot(0,0,'kx','MarkerSize',5) % origin
     eMPC.feedback.fplot('Color',[0, 0.6, 0.6])
     
-![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_fig_cost.jpg)
+![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/96516e36-91e7-4566-92a0-2a534ee809f4)
 
     %% FIGURE: Cost function
     figure(3), hold on, box on, grid on
