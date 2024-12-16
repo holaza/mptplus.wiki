@@ -288,7 +288,7 @@ Example on how to set the auxiliary terminal ingredients "Pz" and "Kz" by extend
     figure, stairs(ClosedLoopData.X')
     figure, stairs(ClosedLoopData.U')
 
-![Example_Figure_ClosedLoopTMPC_Elastic](https://github.com/user-attachments/assets/2b2b1b1b-54d0-4678-a3c6-7d4a8392bab1)
+![Closed Loop TMPC Elastic](https://github.com/user-attachments/assets/2b2b1b1b-54d0-4678-a3c6-7d4a8392bab1)
 
     %% FIGURE: Axiliary terminal ingredients 
     figure(1)
