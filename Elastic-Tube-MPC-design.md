@@ -1,19 +1,19 @@
-MPTplus enables the elastic tube MPC design according to: [Rakovic et al., American Control Conference (2016): Elastic tube model predictive control](https://ieeexplore.ieee.org/abstract/document/7525471). The elastic tube MPC design enables designing the time-varying tubes (zooming in and out), in contrast to the widely-used (time invariant) rigid tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870), for details consult [Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Tube-MPC-design).
+MPTplus enables the elastic tube MPC design according to: [Rakovic et al., American Control Conference (2016): Elastic tube model predictive control](https://ieeexplore.ieee.org/abstract/document/7525471). The elastic tube MPC design enables designing the time-varying tubes (zooming in and out), in contrast to the widely-used (time invariant) rigid tube MPC design according to: [Mayne et al., Automatica (2005): Robust model predictive control of constrained linear systems with bounded disturbances](https://www.sciencedirect.com/science/article/pii/S0005109804002870), for details consult [Tube MPC design](https://github.com/holaza/mptplus/wiki/Tube-MPC-design).
 
-**Note:** MPTplus also enables the implicit Tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of Tube MPC design enables handling of the large-scale systems, see [Implicit Tube MPC design](https://github.com/holaza/mptplus_dev/wiki/Implicit-Tube-MPC-design).
+**Note:** MPTplus also enables the implicit Tube MPC design according to: [Rakovic, Automatica (2023): The implicit rigid tube model predictive control](https://www.sciencedirect.com/science/article/abs/pii/S0005109823003953). The implicit formulation of Tube MPC design enables handling of the large-scale systems, see [Implicit Tube MPC design](https://github.com/holaza/mptplus/wiki/Implicit-Tube-MPC-design).
 
 ### Construction and evaluation of Elastic Tube MPC controller
 
 **Note:** 
-If the value of the parameter `TubeType` is set to `elastic`, then _elastic_ tube MPC is designed, see [how to design the Elastic Tube MPC](https://github.com/holaza/mptplus_dev/wiki/Elastic-Tube-MPC-design):
+If the value of the parameter `TubeType` is set to `elastic`, then _elastic_ tube MPC is designed, see [how to design the Elastic Tube MPC](https://github.com/holaza/mptplus/wiki/Elastic-Tube-MPC-design):
 
     option = {'TubeType','elastic'} % Elastic Tube MPC design
 
-If the value of the parameter `TubeType` is set to `implicit`, then _implicit_ tube MPC is designed, see [how to design the Implicit Tube MPC](https://github.com/holaza/mptplus_dev/wiki/Implicit-Tube-MPC-design):  
+If the value of the parameter `TubeType` is set to `implicit`, then _implicit_ tube MPC is designed, see [how to design the Implicit Tube MPC](https://github.com/holaza/mptplus/wiki/Implicit-Tube-MPC-design):  
 
     option = {'TubeType','implicit'} % Implicit Tube MPC design
 
-Otherwise, by default, if the value of the parameter `TubeType` is set to `explicit`, then _explicit_ tube MPC is designed, see [how to design the Explicit Tube MPC](https://github.com/holaza/mptplus_dev/wiki/Tube-MPC-design): 
+Otherwise, by default, if the value of the parameter `TubeType` is set to `explicit`, then _explicit_ tube MPC is designed, see [how to design the Explicit Tube MPC](https://github.com/holaza/mptplus/wiki/Tube-MPC-design): 
 
     option = {'TubeType','explicit'} % Explicit Tube MPC design
 
@@ -77,7 +77,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
     figure(2),hold on, box on, grid on, xlabel('k'), ylabel('Control inputs u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-![Figure: Closed-loop Elastic Tube MPC](https://github.com/holaza/mptplus_dev/assets/60359797/f4d646a9-8ca9-40a1-ac2e-4ac3b67c8c5b)
+![Figure: Closed-loop Elastic Tube MPC](https://github.com/holaza/mptplus/assets/60359797/f4d646a9-8ca9-40a1-ac2e-4ac3b67c8c5b)
 
     %% FIGURE: Closed-loop Tube MPC
     figure(1)
@@ -254,7 +254,7 @@ Example on how to construct and evaluate Tube MPC controller using the particula
     figure(2),hold on, box on, grid on, xlabel('k'), ylabel('Control inputs u(k)')
     stairs([0:Nsim-1],ClosedLoopData.U(1,:))
 
-![Figure: Closed-loop Elastic Tube MPC design sets](https://github.com/holaza/mptplus_dev/assets/60359797/6be7b1fd-a092-464e-96fc-a3d44ab477d3)
+![Figure: Closed-loop Elastic Tube MPC design sets](https://github.com/holaza/mptplus/assets/60359797/6be7b1fd-a092-464e-96fc-a3d44ab477d3)
 
     %% FIGURE: Closed-loop Tube MPC design sets
     figure(1), hold on, box on, title('Closed-loop Tube MPC'), xlabel('x_1'), ylabel('x_2')
