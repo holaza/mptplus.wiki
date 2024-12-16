@@ -272,7 +272,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, plot, if applica
     plot(0,0,'kx','MarkerSize',5) % origin
     eMPC.partition.plot('Color',[0, 0.6, 0.6])
 
-![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/24175951-5dc1-4608-a086-a5e8d53ae7dd)
+![Figure: Closed-loop Tube MPC](https://github.com/user-attachments/assets/d1ebdf8a-d1e1-4eeb-b583-aa5ed6b09bbc)
 
     %% FIGURE: Explicit feedback law
     figure(2), hold on, box on, grid on
