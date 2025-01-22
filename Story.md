@@ -1,6 +1,12 @@
 We are proudly announcing the reached milestones:
 
 
+### The MPT+ will be presented on the ACC 2025
+2025-01-17
+
+We are excited to announce that our paper, highlighting the novel features of the MPT+, has been accepted for presentation at the prestigious [American Control Conference](https://acc2025.a2c2.org/) in Denver, Colorado, USA. We find it a great opportunity to share our latest results with a global community of experts in the field of MPC design.
+
+
 ###  New release of MPT+
 2024-10-04
 
