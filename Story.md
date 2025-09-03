@@ -1,36 +1,44 @@
 We are proudly announcing the reached milestones:
 
 
-### The MPT+ will be presented on the ACC 2025
+
+### The MPT+ was presented at the ACC 2025
+
+2025-07-08
+
+We are excited to announce the successful presentation of MPT+ at the American Control Conference (ACC) 2025 in Denver. Our rapid introduction talk and poster, "Introducing Implicit Tube Model Predictive Control to MPT+: Efficient Design for Large-Scale Systems," were delivered to a broad and knowledgeable audience. We are deeply grateful for the thoughtful engagement and constructive feedback from the expert community. Their insights will play a key role in guiding the continued development and refinement of our toolbox. [IEEExplore](https://ieeexplore.ieee.org/document/11107798).
+
+
+### The MPT+ will be presented at the ACC 2025
 2025-01-17
 
 We are excited to announce that our paper, highlighting the novel features of the MPT+, has been accepted for presentation at the prestigious [American Control Conference](https://acc2025.a2c2.org/) in Denver, Colorado, USA. We find it a great opportunity to share our latest results with a global community of experts in the field of MPC design.
 
 
-###  New release of MPT+
+### New release of MPT+
 2024-10-04
 
 We introduce the Elastic Tube MPC design enabling time-varying shaping of the tube to optimize the closed-loop control performance. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
 
-###  New release of MPT+
+### New release of MPT+
 2024-04-24
 
 To our best knowledge, we introduce the first globally publicly available framework for the Implicit Tube MPC design. The implicit Tube MPC enables efficient handling of large-scale uncertain LTI systems. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
 
-### The MPT+ was presented on the CDC 2023
+### The MPT+ was presented at the CDC 2023
 
 2023-12-14
 
-We are thrilled to share the successful introduction of the MPT+ in the talk entitled "A Software Package for MPC Design and Tuning: MPT+" delivered to the wide audience of the prestigious [62nd IEEE Conference on Decision and Control](https://cdc2023.ieeecss.org/) in Singapore on December 14, 2023. We are grateful for the engagement and insightful feedback from experts in the field. Their valuable insights and comments will significantly enhance the further development of our toolbox. The paper will be soon available online at IEEExplore.
+We are thrilled to share the successful introduction of the MPT+ in the talk entitled "A Software Package for MPC Design and Tuning: MPT+" delivered to the wide audience of the prestigious [62nd IEEE Conference on Decision and Control](https://cdc2023.ieeecss.org/) in Singapore on December 14, 2023. We are grateful for the engagement and insightful feedback from experts in the field. Their valuable insights and comments will significantly enhance the further development of our toolbox. The paper will soon be available online at IEEExplore.
 
 
-### The MPT+ will be presented on the CDC 2023
+### The MPT+ will be presented at the CDC 2023
 
 2023-07-12
 
-The reviewers accepted our paper focused on the novel features of the MPT+ to be presented at the prestigious 62nd IEEE Conference on Decision and Control. We are thrilled to share our current results with a worldwide community of experts in the field of MPC design.
+The reviewers accepted our paper, which focuses on the novel features of MPT+, for presentation at the prestigious 62nd IEEE Conference on Decision and Control. We are thrilled to share our current results with a worldwide community of experts in the field of MPC design.
 
 
 ###  New release of MPT+
@@ -42,7 +50,7 @@ We introduce the polynomial approximation of the explicit MPC controllers toward
 ###  The MPT+ was presented on the PC 2023
 2023-06-07
 
-We were happy to introduce the MPT+ at the talk entitled "_Tube MPC Extension of MPT: Experimental Analysis_" delivered to the wide audience of [the 24th International Conference on Process Control](https://www.process-control.sk/). We appreciate the comments and feedback from the experts in the field of MPC design pushing the development of our toolbox forward. The paper is already available online at [IEEExplore](https://ieeexplore.ieee.org/document/10217735).
+We were happy to introduce the MPT+ at the talk entitled "_Tube MPC Extension of MPT: Experimental Analysis_" delivered to the wide audience of [the 24th International Conference on Process Control](https://www.process-control.sk/). We appreciate the comments and feedback from the experts in the field of MPC design, pushing the development of our toolbox forward. The paper is already available online at [IEEExplore](https://ieeexplore.ieee.org/document/10217735).
 
 
 ###  New release of MPT+ 
