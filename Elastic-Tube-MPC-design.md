@@ -49,7 +49,7 @@ Example on how to construct and evaluate Elastic Tube MPC controller:
 For the given uncertain LTI `model` and prediction horizon `N`, enable/disable (potentially time-consuming) construction of the explicit Tube MPC controller by:
 
     % Explicit TMPC controller construction
-    eMPC = iMPC.toExplicit
+    eMPC = elastic_MPC.toExplicit
     % TMPC evaluation
     x0 = [-5; -2]; % Initial condition
     u = eMPC.evaluate(x0)  % Explicit MPC evaluation
@@ -62,7 +62,7 @@ For the given uncertain LTI `model` and prediction horizon `N`, enable/disable (
 For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop simulation of the Tube MPC controller is evaluated by:
 
 
-    TMPC = iMPC % Implicit Tube MPC
+    TMPC = elastic_MPC % Implicit Tube MPC
     Nsim = 12; % Number of simulation steps
     % Closed-loop data of Tube MPC 
     ClosedLoopData = TMPC.simulate(x0, Nsim) 
@@ -113,18 +113,18 @@ For the given uncertain LTI `model` and prediction horizon `N`, the closed-loop 
 For the given uncertain LTI `model` and prediction horizon `N`, get (approximated) minimum robust positive invariant set (the tube), sets of the conservative state and input constraints, and plot them (if applicable):
 
     % TMPC controller construction
-    iMPC = TMPCController(model,N);
+    elastic_MPC = TMPCController(model,N);
     % Tube 
-    Tube = iMPC.TMPCparams.Tube
+    Tube = elastic_MPC.TMPCparams.Tube
     figure, Tube.plot()
     % State constraints
-    Xconservative = iMPC.TMPCparams.Px_robust
+    Xconservative = elastic_MPC.TMPCparams.Px_robust
     figure, Xconservative.plot()
     % Input constraints
-    Uconservative = iMPC.TMPCparams.Pu_robust
+    Uconservative = elastic_MPC.TMPCparams.Pu_robust
     figure, Uconservative.plot()
     % Disturbances
-    Wset = iMPC.TMPCparams.Pw
+    Wset = elastic_MPC.TMPCparams.Pw
     figure, Wset.plot()
 
 ![Figure: Tube MPC design sets](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_TMPCdesignSets.jpg)
@@ -158,13 +158,13 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the internal
 
     % TMPC controller construction
     option = {'LQRstability',1, 'solType',1};
-    iMPC = TMPCController(model,N,option)
+    elastic_MPC = TMPCController(model,N,option)
     % K: u(0) = u_opt + K*( x(0) - x_opt )
-    K = iMPC.TMPCparams.K
+    K = elastic_MPC.TMPCparams.K
     % Terminal penalty: P > 0
-    P = iMPC.model.x.terminalPenalty.weight
+    P = elastic_MPC.model.x.terminalPenalty.weight
     % Terminal set: X_N
-    X_N = iMPC.model.x.terminalSet
+    X_N = elastic_MPC.model.x.terminalSet
     figure, X_N.plot()
 
 ![Figure: Closed-loop Tube MPC](https://www.uiam.sk/~oravec/mptplus/figures/Example_F_terminal_set.jpg)
@@ -175,19 +175,19 @@ For the given uncertain LTI `model` and prediction horizon `N`, get the internal
     X_N.plot('Color',[0, 0.6, 0.6]) % Terminal set
     plot(0,0,'kx','MarkerSize',5) % origin
 
-**Note:** The terminal set (`terminalSet`) is not stored directly in the object of the system model `model` (`ULTISystem`), but the terminal set is stored in the object of the Tube MPC controller `iMPC` (`TubeMPCController`) in its parameter/property `model` (`ULTISystem`). This feature prevents misunderstanding when designing the LQR-based terminal set (for `LTISystem`) above the uncertain LTI system (`ULTISystem`). 
+**Note:** The terminal set (`terminalSet`) is not stored directly in the object of the system model `model` (`ULTISystem`), but the terminal set is stored in the object of the Tube MPC controller `elastic_MPC` (`TubeMPCController`) in its parameter/property `model` (`ULTISystem`). This feature prevents misunderstanding when designing the LQR-based terminal set (for `LTISystem`) above the uncertain LTI system (`ULTISystem`). 
 
 ### How to get the associated parameters
 For the given uncertain LTI `model` and prediction horizon `N`, get the associated parameters of Tube MPC design:
 
     option = {'solType',1,'LQRstability',1}
-    iMPC = TMPCController(model,N,option);
+    elastic_MPC = TMPCController(model,N,option);
     % number of iterations for construction of implicit tube: Ns
-    Ns = iMPC.TMPCparams.Ns
+    Ns = elastic_MPC.TMPCparams.Ns
     % shrinking factor of implicit tube: alpha
-    alpha = iMPC.TMPCparams.alpha
+    alpha = elastic_MPC.TMPCparams.alpha
     % tolerance for evaluation of alpha: alpha_tol
-    alpha_tol = iMPC.TMPCparams.alpha_tol
+    alpha_tol = elastic_MPC.TMPCparams.alpha_tol
 
 
 ### How to return the particular variables of the feedback control law
@@ -210,15 +210,15 @@ Evaluation of the compact control input _u(0)_:
     % Setup for compact control input 
     option = {'solType',1}
     % TMPC controller construction
-    iMPC = TMPCController(model,N,option)
+    elastic_MPC = TMPCController(model,N,option)
     % Explicit TMPC controller construction
-    eMPC = iMPC.toExplicit
+    eMPC = elastic_MPC.toExplicit
     % TMPC evaluation of compact control input
     x0 = [-5; -2]; % Initial condition
-    ux_implicit = iMPC.evaluate(x0) % Implicit MPC evaluation
+    ux_implicit = elastic_MPC.evaluate(x0) % Implicit MPC evaluation
 
 ### Closed-loop Tube MPC control using the particular variables of the feedback control law
-Example on how to construct and evaluate Tube MPC controller using the particular variables of the feedback control law:
+An example of how to construct and evaluate a Tube MPC controller using the particular variables of the feedback control law:
 
     % Closed-loop simulation for solType == 0
     % LTI system
