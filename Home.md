@@ -8,7 +8,7 @@ MPTplus is an open-source extension of [MATLAB](https://www.mathworks.com/produc
 
 ##  Contact
 Questions and comments should be addressed to:
-[Juraj Holaza](https://www.uiam.sk/~holaza/?show_id=3&lang=en), [Juraj Oravec](https://www.uiam.sk/~oravec/?show_id=3&lang=en), [Lenka Galcikova](https://www.uiam.sk/~galcikova/?show_id=3&lang=en), [Erika Plsicik Pavlovicova](https://www.uiam.sk/~pavlovicova/), [Sofiia Serhiienko](https://www.uiam.sk/~serhiienko/).
+[Juraj Holaza](https://www.uiam.sk/~holaza/?show_id=3&lang=en), [Juraj Oravec](https://www.uiam.sk/~oravec/?show_id=3&lang=en), [Lenka Galcikova](https://www.uiam.sk/~galcikova/?show_id=3&lang=en), [Erika Plsicik Pavlovicova](https://www.uiam.sk/~pavlovicova/), [Michaela Horvathova](https://www.uiam.sk/~horvathova/), [Sofiia Serhiienko](https://www.uiam.sk/~serhiienko/).
 
 ##  License 
 
