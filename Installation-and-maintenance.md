@@ -5,7 +5,7 @@ MPTplus is not a stand-alone toolbox, as it extends the [MPT toolbox](https://ww
 
 #### Note for the users with Apple Silicon (ARM64)
 
-We strongly recommend installing MPT3 using a [tbxManager](https://www.tbxmanager.com/) by using:
+We strongly recommend installing MPT3 using a [tbxManager](https://www.tbxmanager.com/) adding the source:
 
     tbxmanager source add https://raw.githubusercontent.com/MarekWadinger/tbx-index-arm64/refs/heads/main/index.xml
 
