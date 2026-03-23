@@ -3,6 +3,16 @@
 MATLAB R2022a or later. 
 MPTplus is not a stand-alone toolbox, as it extends the [MPT toolbox](https://www.mpt3.org/). As a consequence, MPTplus depends on MPT and its dependencies. 
 
+#### For users with Apple Silicon (ARM64)
+
+We strongly recommend installing MPT3 using a [tbxManager](https://www.tbxmanager.com/) by typing:
+
+    tbxmanager source add https://raw.githubusercontent.com/MarekWadinger/tbx-index-arm64/refs/heads/main/index.xml
+
+followed by:
+
+    tbxmanager install mpt mptdoc cddmex fourier glpkmex hysdel lcp yalmip sedumi espresso
+
 ### Installation instructions
 
 We strongly recommend installing MPTplus using a [tbxManager](https://www.tbxmanager.com/) by typing:
