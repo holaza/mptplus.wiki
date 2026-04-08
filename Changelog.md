@@ -1,3 +1,17 @@
+##  MPTplus R20260328
+
+### Improvements/changes:
+* Introduced the Time-varying Tube MPC design, increasing the feasibility via parametrized time-varying shaping of the tube. 
+
+###  Fixed bugs:
+* _none_
+
+### Bugs and known limitations:
+* The current version of MPTplus still displays for explicit Tube MPC controller confusing information on the prediction horizon _N_=1, although the controller is constructed correctly for any value of _N_.
+* The function `.simulate` works only for compact evaluation of control action (for `solType == 1`). 
+* The PWQ cost function is always computed (and plotted) subject to the original decision variables of the optimization problem (i.e., the expanded control inputs: _u_opt_, _x_opt_) regardless of the setting of the parameter `solType`. 
+
+
 ##  MPTplus R20241004
 
 ### Improvements/changes:
@@ -43,10 +57,10 @@
 ##  MPTplus R20230331
 
 ### Improvements/changes:
-* Introduced framework for the explicit Tube MPC design.
+* Introduced a framework for the explicit Tube MPC design.
 * Added the package for the design and verification of low-complexity explicit MPC controllers in MPT3: LowCom.
 * Introduced polynomial-based approximation of explicit control law.
-* Enabled depicting of the indexed explicit partition for the general explicit MPC controller.
+* Enabled depiction of the indexed explicit partition for the general explicit MPC controller.
 
 ###  Fixed bugs:
 * _none_
