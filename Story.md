@@ -1,5 +1,10 @@
-We are proudly announcing the reached milestones:
+We are proudly announcing the milestones we have reached:
 
+
+### New release of MPT+
+2026-03-28
+
+We introduce the Time-Varying Tube MPC design, increasing the feasibility via parametrized time-varying shaping of the tube. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
 
 ### The MPT+ was presented at the ACC 2025
