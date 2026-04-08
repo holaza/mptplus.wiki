@@ -2,9 +2,15 @@ We are proudly announcing the milestones we have reached:
 
 
 ### New release of MPT+
+2026-03-30
+
+We introduce a framework for the constraints-removal-based MPC design, enabling real-time acceleration of evaluation of the optimal control action via a novel module: conrem. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
+
+
+### New release of MPT+
 2026-03-28
 
-We introduce the Time-Varying Tube MPC design, increasing the feasibility via parametrized time-varying shaping of the tube. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
+To our best knowledge, we introduce the first globally publicly available framework for the Time-Varying Tube MPC design, increasing the feasibility via parametrized time-varying shaping of the tube. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
 
 ### The MPT+ was presented at the ACC 2025
@@ -64,7 +70,7 @@ We were happy to introduce the MPT+ at the talk entitled "_Tube MPC Extension of
 Among other updates, we introduce the brand-new framework for the explicit Tube MPC design, add the package for [the design and verification of low-complexity explicit MPC controllers in MPT3 - LowCom](https://github.com/holaza/mptplus/wiki/LowCom), and enable polynomial-based approximation of explicit control law. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
 
-### The MPT+ will be presented on the PC 2023
+### The MPT+ will be presented at the PC 2023
 2023-03-15
 
 The reviewers accepted our paper introducing the MPT+ to be presented at [the 24th International Conference on Process Control](https://www.process-control.sk/). We are thrilled to share our current results with a wide community of experts in the field of process control and MPC design. 
