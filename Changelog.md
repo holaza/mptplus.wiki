@@ -1,7 +1,7 @@
 ##  MPTplus R20260330
 
 ### Improvements/changes:
-* Introduced the Constraints-removal-based MPC design enabling real=time acceleration of evaluation of the optimal control action. 
+* Introduced a framework for the constraints-removal-based MPC design, enabling real-time acceleration of evaluation of the optimal control action via a novel module: conrem. 
 
 ###  Fixed bugs:
 * _none_
