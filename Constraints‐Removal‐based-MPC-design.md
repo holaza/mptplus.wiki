@@ -100,7 +100,8 @@ stairs([0:Nsim-1],ClosedLoopData2.ncons,'r--','LineWidth',2)
 ```
 
 
-<img width="3538" height="2716" alt="CR" src="https://github.com/user-attachments/assets/dd529217-a7d7-4549-9066-a615549913d8" />
+<img width="800" height="600" alt="CR" src="https://github.com/user-attachments/assets/e7665d55-80f0-4456-8909-cce60f810f45" />
+
 
 
 
@@ -137,7 +138,8 @@ The figure compares:
 - the CR-MPC controller,
 - and the CR-MPC controller with shifted sigma values.
 
-<img width="1184" height="967" alt="CRshifted" src="https://github.com/user-attachments/assets/5a9e952a-b973-4f32-8f4d-33089f930f20" />
+<img width="780" height="600" alt="CRshifted" src="https://github.com/user-attachments/assets/63ada8fe-da0b-467d-9fc7-d14259893b4c" />
+
 
 
 
