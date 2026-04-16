@@ -98,7 +98,11 @@ ylabel('No. inactive constraints')
 stairs([0:Nsim-1],ClosedLoopData2.ncons,'r--','LineWidth',2)
 
 ```
-<img width="1186" height="965" alt="CR" src="https://github.com/user-attachments/assets/87860d65-cdbc-4c0c-8296-0041d45dece3" />
+
+
+<img width="3538" height="2716" alt="CR" src="https://github.com/user-attachments/assets/dd529217-a7d7-4549-9066-a615549913d8" />
+
+
 
 
 ### Sigma-based constraint removal mechanism
