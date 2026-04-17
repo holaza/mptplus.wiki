@@ -20,6 +20,8 @@ where `ctrl` is an instance of the standard `MPCController` class from the MPT3 
 | `SigmaShiftBias` | ≥ 0 (0)          | Additive shift of σ-values: σ⁺ = σ + Bias |
 | `SigmaShiftGain` | ≥ 0 (1)          | Multiplicative shift of σ-values: σ⁺ = σ · Gain |
 
+### DEMO:
+
 ### Basic MPC controller construction
 
 ```matlab
