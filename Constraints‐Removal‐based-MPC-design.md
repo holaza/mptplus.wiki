@@ -8,9 +8,9 @@ For a stable MPC policy, the system converges to the origin (terminal set), wher
 
 Consider the `CRController` class with two inputs:
 ```matlab
-crmpc = CRController(mpc, options)
+crmpc = CRController(ctrl, options)
 ```
-where `mpc` is an instance of the standard `MPCController` class from the MPT3 toolbox, and `options` is an optional structure specifying additional parameters:
+where `ctrl` is an instance of the standard `MPCController` class from the MPT3 toolbox, and `options` is an optional structure specifying additional parameters:
 
 | Option            | Values (Default) | Description |
 |------------------|------------------|-------------|
