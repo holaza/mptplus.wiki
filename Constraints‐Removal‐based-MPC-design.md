@@ -6,7 +6,9 @@ For a stable MPC policy, the system converges to the origin (terminal set), wher
 
 **MPTplus enables the implementation of this constraint-removal-based MPC (CR-MPC) design according to [M. Jost et al., Accelerating Linear Model Predictive Control by Constraint Removal (European Journal of Control)](https://www.sciencedirect.com/science/article/pii/S0947358017300687)**. This module allows users to redefine an existing MPC policy (designed in MPT3) to incorporate the constraint removal approach. In the following, we demonstrate how to define CR-MPC via class CRController.
 
-Consider the `CRController` class with two inputs:
+## `CRMPCController` Class
+
+The `CRMPCController` class extends the standard `MPCController` by incorporating a constraint removal (CR) strategy to accelerate the online solution of MPC problems. The controller dynamically removes inactive constraints during operation, reducing computational complexity while preserving stability and optimality.
 ```matlab
 crmpc = CRController(ctrl, options)
 ```
@@ -20,7 +22,24 @@ where `ctrl` is an instance of the standard `MPCController` class from the MPT3 
 | `SigmaShiftBias` | ≥ 0 (0)          | Additive shift of σ-values: σ⁺ = σ + Bias |
 | `SigmaShiftGain` | ≥ 0 (1)          | Multiplicative shift of σ-values: σ⁺ = σ · Gain |
 
-### DEMO:
+#### Properties
+- `CRparams`  
+  Stores parameters and precomputed data required for constraint removal.
+
+- `InActiveCons`  
+  Number of currently inactive inequality constraints.  
+  Constraints `1:InActiveCons` are considered inactive.
+
+- `Jprev`  
+  Cost value from the previous iteration, used to determine constraint activity.
+
+- `ConStat`  
+  Indicates controller initialization status:  
+  - `1` – fully initialized (all constraints active)  
+  - `0` – constraints have been removed (modified state)
+
+
+## DEMO:
 
 ### Basic MPC controller construction
 
