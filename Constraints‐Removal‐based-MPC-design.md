@@ -1,10 +1,16 @@
 # MPT+ wiki: Constraints-Removal-based MPC design
 
-MPTplus enables **constraints-removal-based MPC (CR-MPC)** design, which aims to reduce the number of active constraints in the online optimization problem while preserving the behavior of the original MPC controller. This approach can significantly improve computational efficiency, especially for problems with many constraints.
+Model predictive control (MPC) requires repeatedly solving a constrained optimization problem online, with computational complexity increasing with the prediction horizon, system order, and number of constraints. As shown in [M. Jost et al., Accelerating Linear Model Predictive Control by Constraint Removal (European Journal of Control)](https://www.sciencedirect.com/science/article/pii/S0947358017300687), constraints can be progressively removed during execution without compromising stability or optimality.
+The approach uses the MPC cost function to compute, offline, σ-values—lower bounds of the Lyapunov function indicating when constraints may become active. Constraints guaranteed to remain inactive are redundant and can be removed from the optimization problem.
+For a stable MPC policy, the system converges to the origin (terminal set), where no constraints are active. Along this trajectory, the cost decreases and constraints can be sequentially eliminated, ultimately yielding an unconstrained problem.
 
-The CR-MPC controller is constructed on top of a standard MPC controller using the `CRController` class.
+**MPTplus enables the implementation of this constraint-removal-based MPC (CR-MPC) design according to [M. Jost et al., Accelerating Linear Model Predictive Control by Constraint Removal (European Journal of Control)](https://www.sciencedirect.com/science/article/pii/S0947358017300687)**. This module allows users to redefine an existing MPC policy (designed in MPT3) to incorporate the constraint removal approach. In the following, we demonstrate how to define CR-MPC via class CRController.
 
-### Input options for `CRController`
+Consider the `CRController` class with two inputs:
+```matlab
+crmpc = CRController(mpc, options)
+```
+where `mpc` is an instance of the standard `MPCController` class from the MPT3 toolbox, and `options` is an optional structure specifying additional parameters:
 
 | Option            | Values (Default) | Description |
 |------------------|------------------|-------------|
