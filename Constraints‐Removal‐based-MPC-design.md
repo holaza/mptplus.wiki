@@ -4,6 +4,16 @@ MPTplus enables **constraints-removal-based MPC (CR-MPC)** design, which aims to
 
 The CR-MPC controller is constructed on top of a standard MPC controller using the `CRController` class.
 
+### Input options for `CRController`
+
+| Option            | Values (Default) | Description |
+|------------------|------------------|-------------|
+| `initializeType` | 0 / 1 (1)        | Initialization mode of the CR controller: <br>• `1` – initialize with only feasible inequality constraints <br>• `0` – initialize with all constraints (including infeasible) |
+| `CRfixed`        | 0 / 1 (0)        | Enables/disables constraint removal: <br>• `0` – constraint removal active <br>• `1` – constraint removal disabled |
+| `SolveType`      | 0 / 1 (1)        | Method used to measure QP solve time: <br>• `1` – `timeit()` <br>• `0` – `tic-toc` or built-in solver timing |
+| `SigmaShiftBias` | ≥ 0 (0)          | Additive shift of σ-values: σ⁺ = σ + Bias |
+| `SigmaShiftGain` | ≥ 0 (1)          | Multiplicative shift of σ-values: σ⁺ = σ · Gain |
+
 ### Basic MPC controller construction
 
 ```matlab
