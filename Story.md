@@ -1,6 +1,13 @@
 We are proudly announcing the milestones we have reached:
 
 
+### The MPT+ will be presented at the IFAC WORLD CONGRESS 2026
+
+2026-04-14
+
+Our paper introducing the latest developments and novel features of MPT+ has been accepted for presentation at the [IFAC World Congress 2026 in Busan, Korea](https://ifac2026.org/). This event represents a leading global forum in control engineering, and particularly in Model Predictive Control (MPC). The acceptance provides an opportunity to present our recent results to an international audience of researchers and practitioners working on advanced control design.
+
+
 ### New release of MPT+
 2026-03-30
 
