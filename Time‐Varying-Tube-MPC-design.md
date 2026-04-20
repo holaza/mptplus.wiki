@@ -109,15 +109,15 @@ subplot(2,1,1)
 hold on, box on, grid on
 title('State trajectories')
 ylabel('x')
-stairs([0:Nsim],Data.X(1,:),'b','LineWidth',2)
-stairs([0:Nsim],Data.X(2,:),'g','LineWidth',2)
+stairs([0:Nsim],data.X(1,:),'b','LineWidth',2)
+stairs([0:Nsim],data.X(2,:),'r','LineWidth',2)
 legend('x1','x2')
 
 subplot(2,1,2)
 hold on, box on, grid on
 title('Input trajectory')
 ylabel('u')
-stairs([0:Nsim-1],Data.U,'LineWidth',2)
+stairs([0:Nsim-1],data.U,'LineWidth',2)
 
 ```
 <img width="1000" height="800" alt="f1" src="https://github.com/user-attachments/assets/b42ab660-7d46-4805-baa5-725765bbcec4" />
@@ -154,15 +154,15 @@ subplot(2,1,1)
 hold on, box on, grid on
 title('State trajectories')
 ylabel('x')
-stairs([0:Nsim],Data.Xnominal(1,:),'b','LineWidth',2)
-stairs([0:Nsim],Data.Xnominal(2,:),'g','LineWidth',2)
+stairs([0:Nsim],data.Xnominal(1,:),'b','LineWidth',2)
+stairs([0:Nsim],data.Xnominal(2,:),'r','LineWidth',2)
 legend('x1','x2')
 
 subplot(2,1,2)
 hold on, box on, grid on
 title('Input trajectory')
 ylabel('u')
-stairs([0:Nsim-1],Data.Unominal,'LineWidth',2)
+stairs([0:Nsim-1],data.Unominal,'LineWidth',2)
 ```
 <img width="1000" height="800" alt="f2" src="https://github.com/user-attachments/assets/de5ed156-13db-47a2-a17b-e9fe59950b12" />
 
@@ -210,14 +210,8 @@ The method is based on **error dynamics**:
 
 - deterministic propagation of initial error  
 - accumulation of disturbance effects  
-
-This leads to **stage-dependent constraint tightening**:
-
 - early steps → small uncertainty (less conservative)  
 - later steps → larger uncertainty (more conservative)  
-
-### Compared to Classical Tube MPC
-
 - instead of a fixed invariant set, stage-dependent set is considered 
 - improved feasibility  
 - reduced conservatism  
