@@ -4,7 +4,7 @@ We are proudly announcing the milestones we have reached:
 ### New release of MPT+
 2026-05-08
 
-We introduce a patch fixing some bugs introduced in the previous release. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
+We release a patch fixing some bugs introduced in the previous release. See [Changelog](https://github.com/holaza/mptplus/wiki/Changelog) for more details.
 
 
 ### The MPT+ will be presented at the IFAC WORLD CONGRESS 2026
