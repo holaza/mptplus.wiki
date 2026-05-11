@@ -1,3 +1,18 @@
+##  MPTplus R20260508
+
+### Improvements/changes:
+* _none_
+
+###  Fixed bugs:
+* MATLAB returns an error when calling the function: `TubeMPCControllerPlotes`: fixed
+* The partial set-based evaluation of the Time-Varying Cross Section Tube MPC was replaced by the full support-function-based evaluation in the function: `TMPCController`: fixed
+
+### Bugs and known limitations:
+* The current version of MPTplus still displays for explicit Tube MPC controller confusing information on the prediction horizon _N_=1, although the controller is constructed correctly for any value of _N_.
+* The function `.simulate` works only for compact evaluation of control action (for `solType == 1`). 
+* The PWQ cost function is always computed (and plotted) subject to the original decision variables of the optimization problem (i.e., the expanded control inputs: _u_opt_, _x_opt_) regardless of the setting of the parameter `solType`. 
+
+
 ##  MPTplus R20260330
 
 ### Improvements/changes:
@@ -7,6 +22,8 @@
 * _none_
 
 ### Bugs and known limitations:
+* MATLAB returns an error when calling the function: `TubeMPCControllerPlotes`
+* Partial set-based evaluation of the Time-Varying Cross Section Tube MPC in the function: `TMPCController`: fixed
 * The current version of MPTplus still displays for explicit Tube MPC controller confusing information on the prediction horizon _N_=1, although the controller is constructed correctly for any value of _N_.
 * The function `.simulate` works only for compact evaluation of control action (for `solType == 1`). 
 * The PWQ cost function is always computed (and plotted) subject to the original decision variables of the optimization problem (i.e., the expanded control inputs: _u_opt_, _x_opt_) regardless of the setting of the parameter `solType`. 
