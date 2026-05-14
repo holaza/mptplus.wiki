@@ -1,6 +1,11 @@
 We are proudly announcing the milestones we have reached:
 
 
+### New release of TBXMANAGER
+2026-05-13
+
+After a decade, the brand-new release of [TBXMANAGER](https://github.com/MarekWadinger/tbxmanager) completely changes the user experience. Notably, MacOS users of MPT3 appreciate the support for the dedicated Silicon chips.  
+
 ### New release of MPT+
 2026-05-08
 
