@@ -5,7 +5,7 @@ We are proudly announcing the milestones we have reached:
 
 2026-07-15
 
-Our paper introducing the latest developments and novel features of MPT+ has been accepted for presentation at the [IEEE CDC 2026 in Honolulu, Hawaii, USA](https://cdc2026.ieeecss.org/). This event represents a prestigious global forum in control engineering, and particularly in Model Predictive Control (MPC). The acceptance provides an opportunity to present our recent results to an international audience of researchers and practitioners working on advanced control design.
+Our paper introducing the latest developments and novel features of MPT+ has been accepted for presentation at [the 64th IEEE Conference on Decision and Control 2026 in Honolulu, Hawaii, USA](https://cdc2026.ieeecss.org/). This event represents a prestigious global forum in control engineering, and particularly in Model Predictive Control (MPC). The acceptance provides an opportunity to present our recent results to an international audience of researchers and practitioners working on advanced control design.
 
 
 ### New release of TBXMANAGER
@@ -74,7 +74,7 @@ We are thrilled to share the successful introduction of the MPT+ in the talk ent
 
 2023-07-12
 
-The reviewers accepted our paper, which focuses on the novel features of MPT+, for presentation at the prestigious 62nd IEEE Conference on Decision and Control. We are thrilled to share our current results with a worldwide community of experts in the field of MPC design.
+The reviewers accepted our paper, which focuses on the novel features of MPT+, for presentation at the prestigious [62nd IEEE Conference on Decision and Control](https://cdc2023.ieeecss.org/). We are thrilled to share our current results with a worldwide community of experts in the field of MPC design.
 
 
 ###  New release of MPT+
