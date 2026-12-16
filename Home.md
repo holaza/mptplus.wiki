@@ -44,7 +44,7 @@ BibTex entry for use in Latex with:
 * [Time-Varying Tube MPC design](https://github.com/holaza/mptplus/wiki/Time-Varying-Tube-MPC-design) - new!
 * [Implicit Tube MPC design](https://github.com/holaza/mptplus/wiki/Implicit-Tube-MPC-design)
 * [Low-Complexity Explicit MPC design (LowCom)](https://github.com/holaza/mptplus/wiki/LowCom)
-* [Constraints-Removal-based MPC design](https://github.com/holaza/mptplus/wiki/Constraints-Removal-based-MPC-design) - new!
+* [Constraints-Removal-based MPC design](https://github.com/holaza/mptplus/wiki/Constraints%E2%80%90Removal%E2%80%90based-MPC-design) - new!
 
 ## Further reading
 
