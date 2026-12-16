@@ -67,7 +67,7 @@ The CR-MPC controller is obtained from the nominal MPC controller using:
 
 ```matlab
 option = {'initializeType',1,...
-          'CRfixed',0,...          % Enable constraint removal
+          'CRActive',1,...          % Enable constraint removal
           'SolveType',0,...
           'SigmaShiftBias',0,...
           'SigmaShiftGain',1};
@@ -79,7 +79,7 @@ For comparison, a controller with constraint removal disabled can be constructed
 
 ```matlab
 option = {'initializeType',1,...
-          'CRfixed',1,...          % Disable constraint removal
+          'CRActive',0,...          % Disable constraint removal
           'SolveType',0,...
           'SigmaShiftBias',0,...
           'SigmaShiftGain',1};
@@ -186,5 +186,5 @@ While the closed-loop cost remains similar, the shifted controller typically ach
 
 * CR-MPC preserves the closed-loop behavior of the nominal MPC controller.
 * The number of inactive constraints during optimization is available in `ClosedLoopData.ncons`.
-* Use `CRfixed = 0` to enable constraint removal and `CRfixed = 1` to disable it.
+* Use `CRActive = 1` to enable constraint removal and `CRActive = 0` to disable it.
 * The method is particularly beneficial for problems with many constraints where online computational complexity is critical.
